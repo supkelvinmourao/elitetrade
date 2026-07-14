@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EliteTrade Pro - Online V8 (Estável)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <title>EliteTrade Pro - V38 (Bottom Trade & Hold Buttons)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
     
     <style>
         /* === TEMA BASE E CORES === */
@@ -14,73 +14,187 @@
             --green: #0ECB81; --green-bg: rgba(14, 203, 129, 0.15);
             --red: #F6465D; --red-bg: rgba(246, 70, 93, 0.15);
             --accent: #FCD535; --usd-color: #26A69A;
-            --card-bg: linear-gradient(135deg, #1e1e24 0%, #0a0a0c 100%);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        /* EXTINÇÃO DO QUADRADO DE CLIQUE DO CELULAR E AJUSTE DE TELA */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; outline: none; }
+        
+        body { 
+            background-color: var(--bg-main); color: var(--text-main); 
+            display: flex; flex-direction: column; 
+            height: 100vh; height: 100dvh; 
+            overflow: hidden; 
+        }
 
-        /* HEADER & TABS */
-        .header { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background-color: var(--bg-card); border-bottom: 1px solid var(--border-color);}
-        .logo { font-size: 1.3rem; font-weight: 700; color: #fff; letter-spacing: 0.5px;}
-        .logo span { color: var(--accent); }
+        /* HEADER PREMIUM + PRIVACIDADE + MENU */
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background-color: var(--bg-card); border-bottom: 1px solid var(--border-color); z-index: 100; flex-shrink: 0;}
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        
+        .menu-toggle-btn { background: none; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .menu-toggle-btn svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .menu-toggle-btn:active { transform: scale(0.9); }
+
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 900; color: #EAECEF; letter-spacing: 1.5px; text-transform: uppercase;}
+        .logo span { background: linear-gradient(90deg, #FCD535, #FFF5C3, #FCD535); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: logoShine 3s linear infinite; text-shadow: 0px 0px 15px rgba(252, 213, 53, 0.3);}
+        @keyframes logoShine { to { background-position: 200% center; } }
+        
+        .header-actions { display: flex; align-items: center; gap: 15px; }
         .rank-badge { background: #2B3139; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid transparent;}
+        
+        .privacy-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color 0.3s; }
+        .privacy-btn:active { transform: scale(0.9); }
+        .privacy-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .privacy-mode .hide-val { filter: blur(6px); opacity: 0.6; transition: all 0.3s ease; pointer-events: none;}
+        .hide-val { transition: all 0.3s ease; }
 
-        .tabs { display: flex; background-color: var(--bg-card); padding: 0 5px; border-bottom: 1px solid var(--border-color); overflow-x: auto; white-space: nowrap; }
-        .tabs::-webkit-scrollbar { display: none; }
-        .tab { flex: 1; text-align: center; padding: 15px 10px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
-        .tab.active { color: var(--text-main); border-bottom: 2px solid var(--accent); }
+        /* === MENU LATERAL (SIDEBAR) === */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 999; display: none; opacity: 0; transition: opacity 0.3s; }
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--bg-card); z-index: 1000; display: flex; flex-direction: column; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-right: 1px solid var(--border-color); box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+        
+        .sidebar-header { padding: 30px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 15px; background: linear-gradient(180deg, rgba(252, 213, 53, 0.05) 0%, transparent 100%); }
+        .sidebar-avatar { width: 50px; height: 50px; background: var(--accent); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; font-family: 'Orbitron', sans-serif; }
+        .sidebar-user-info { display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-name { font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: 0.5px;}
+        
+        .sidebar-menu { display: flex; flex-direction: column; padding: 20px 0; flex: 1; overflow-y: auto;}
+        .sidebar-link { padding: 18px 25px; color: var(--text-muted); font-size: 0.95rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s; border-left: 3px solid transparent; }
+        .sidebar-link:hover, .sidebar-link:active { background: rgba(255,255,255,0.02); color: #fff; border-left-color: var(--accent); }
+        .sidebar-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(252, 213, 53, 0.05); }
+        .sidebar-link svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round;}
+        
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--border-color); }
+        .btn-danger-outline { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--red); color: var(--red); border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-transform: uppercase; transition: 0.2s;}
 
-        .view-section { display: none; flex: 1; flex-direction: column; }
+        /* === TICKER WALL STREET === */
+        .ticker-wrap { position: relative; width: 100%; height: 32px; background: #07090b; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; overflow: hidden; flex-shrink: 0;}
+        .ticker-live-badge { position: absolute; left: 15px; z-index: 10; background: var(--red); color: #fff; font-size: 0.6rem; font-weight: 900; padding: 3px 6px; border-radius: 4px; box-shadow: 0 0 10px rgba(246, 70, 93, 0.6); letter-spacing: 1px; display: flex; align-items: center; gap: 5px; text-transform: uppercase; }
+        .ticker-live-badge .dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: blinkLive 1s infinite alternate; }
+        .ticker-mask { position: absolute; left: 0; top: 0; width: 90px; height: 100%; background: linear-gradient(90deg, #07090b 65%, transparent); z-index: 5; }
+        .ticker-track { display: inline-flex; white-space: nowrap; animation: scrollTicker 45s linear infinite; padding-left: 90px; }
+        .ticker-item { display: inline-flex; align-items: center; font-size: 0.75rem; color: var(--text-main); font-weight: 500; margin-right: 40px; }
+        .ticker-item span.tag { font-weight: 800; margin-right: 8px; font-size: 0.7rem; }
+        .ticker-item.up span.tag { color: var(--green); }
+        .ticker-item.down span.tag { color: var(--red); }
+        .ticker-item.neutral span.tag { color: var(--accent); }
+        @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes blinkLive { 0% { opacity: 0.3; } 100% { opacity: 1; box-shadow: 0 0 5px #fff; } }
+
+        /* === GESTÃO DE VIEWS E ROLAGEM === */
+        .view-section { display: none; flex: 1; flex-direction: column; overflow-y: auto; }
         .view-section.active { display: flex; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* VIEW DE TRADE: STRICT FLEX COLUMN PARA GRÁFICO PREENCHER TELA */
+        #view-trade { overflow: hidden; /* Proíbe rolagem para o gráfico ocupar 100% */ }
+
         /* === COMPONENTES GERAIS === */
-        .finance-panel { background-color: var(--bg-card); margin: 15px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
         .finance-wrapper { padding: 15px; display: flex; flex-direction: column; gap: 15px; }
-        .market-selector { display: flex; flex-direction: column; gap: 5px; width: 50%; min-width: 150px;}
-        .live-price-box { font-size: 1.4rem; font-weight: 700; color: var(--green); transition: color 0.3s ease;}
-        .wallet-display { display: flex; gap: 10px; text-align: right; width: 100%; justify-content: space-between;}
-        .finance-item { display: flex; flex-direction: column; flex: 1; background: var(--bg-main); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);}
-        .finance-item span { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; font-weight: 700;}
-        .finance-item strong { font-size: 1.1rem; font-weight: 700; color: #fff;}
-        .usd-text { color: var(--usd-color) !important; }
+        
+        .custom-select-btn { width: 100%; background: #1C1C21; border: 1px solid var(--accent); color: var(--accent); padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; outline: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .custom-select-btn:active { transform: scale(0.98); }
 
-        .input-group { width: 100%; display: flex; flex-direction: column; gap: 8px;}
-        .input-group label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;}
-        .input-group input, .input-group select { width: 100%; background-color: var(--bg-main); border: 1px solid var(--border-color); color: #fff; padding: 14px; border-radius: 8px; font-size: 1rem; outline: none; transition: 0.3s; text-align: center; font-weight: 600;}
-        .input-group input:focus { border-color: var(--accent); }
-        .custom-select-btn { width: 100%; background-color: var(--bg-main); border: 1px solid var(--border-color); color: #fff; padding: 14px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; outline: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .leverage-slider { -webkit-appearance: none; width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; outline: none; margin: 10px 0;}
-        .leverage-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 3px solid var(--bg-card); }
-        .lev-marks { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); padding: 0 5px;}
-
-        /* BOTOES E LINHAS (AQUI ESTÁ A CORREÇÃO DE LARGURA) */
         .row { display: flex; gap: 10px; width: 100%; }
-        .btn-row { display: flex; gap: 10px; margin-top: 10px; width: 100%; }
         button { flex: 1; padding: 14px; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; color: #fff; cursor: pointer; text-transform: uppercase; transition: 0.2s; width: 100%;}
         button:active { transform: scale(0.95); }
-        .btn-buy { background-color: var(--green); }
-        .btn-sell { background-color: var(--red); }
-        .btn-close { background: linear-gradient(135deg, var(--accent), #d4af37); color: #000; width: 100%; margin-top: 15px; padding: 15px; font-size: 1rem; font-weight: 900; border-radius: 8px; box-shadow: 0 4px 15px rgba(252, 213, 53, 0.2);}
-        .btn-process { background-color: var(--green); width: 100%; margin-top: 5px;}
+        
+        /* Botão Dourado de Fechar Posição */
+        .btn-close { background: linear-gradient(135deg, var(--accent), #d4af37); color: #000; width: 100%; margin-top: 15px; padding: 15px; font-size: 1.1rem; font-weight: 900; border-radius: 8px; box-shadow: 0 4px 15px rgba(252, 213, 53, 0.2);}
 
-        /* === TRADING E SPOT === */
-        .chart-container { width: 100%; height: 45vh; min-height: 400px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: var(--bg-card); }
-        .order-panel { background-color: var(--bg-card); margin: 15px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 15px; }
-        .active-trade { background: var(--green-bg); border: 1px solid var(--green); padding: 20px; border-radius: 10px; text-align: center; margin: 0 15px 15px 15px; display: none; }
-        .active-trade.red { background: var(--red-bg); border-color: var(--red); }
+        /* === NOVO LAYOUT DO TRADING (ESTILO IMAGEM MOBILE) === */
+        
+        /* Painel do Topo Slim (Ativo e Preço) */
+        #trade-top-panel {
+            background-color: var(--bg-card);
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .market-selector { display: flex; flex-direction: column; gap: 5px; width: 50%; min-width: 140px;}
+        .live-price-box { font-size: 1.4rem; font-weight: 700; color: var(--green); transition: color 0.3s ease; text-align: right;}
+
+        /* Wrapper do Gráfico */
+        .chart-wrapper {
+            flex: 1; 
+            width: 100%; 
+            position: relative; 
+            min-height: 0; 
+            background: var(--bg-main); 
+            z-index: 1;
+        }
+
+        .chart-container { 
+            width: 100%; 
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Painel Inferior Fixado (Onde as Form/Trade se alternam) */
+        .order-panel { 
+            background-color: #1e222d; 
+            padding: 15px; 
+            border-radius: 16px 16px 0 0; 
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5); 
+            z-index: 10; 
+            flex-shrink: 0;
+            min-height: 140px; /* Garante que não vai pular de tamanho */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* Área de Inputs de Compra/Venda */
+        #order-form-inputs { display: block; width: 100%; }
+
+        .controls-row { display: flex; gap: 12px; margin-bottom: 12px; }
+        .control-box { flex: 1; background-color: #2a2e39; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 6px;}
+        
+        /* Botões de + e - otimizados para toque (Sem selecionar texto) */
+        .control-btn { 
+            background: transparent; border: none; color: #787b86; font-size: 24px; cursor: pointer; 
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; 
+            border-radius: 4px; transition: background 0.2s; padding: 0;
+            -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+        }
+        .control-btn:active { background: #363a45; color: #ffffff; transform: scale(0.9); }
+        
+        .control-info { text-align: center; display: flex; flex-direction: column; }
+        .control-label { font-size: 0.65rem; color: #787b86; text-transform: uppercase; margin-bottom: 2px; font-weight: 700;}
+        .control-value { font-size: 1rem; color: #ffffff; font-weight: 700; font-family: 'Orbitron', sans-serif;}
+
+        .action-row { display: flex; gap: 12px; }
+        .btn-action { flex: 1; padding: 16px 0; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 900; color: #ffffff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.1s; letter-spacing: 1px;}
+        .btn-action:active { transform: scale(0.97); }
+        .btn-sell-img { background-color: #f23645; box-shadow: 0 4px 0 #b32531; }
+        .btn-buy-img { background-color: #089981; box-shadow: 0 4px 0 #056e5c; }
+
+        @keyframes breatheGreen { 0% { border-color: rgba(14, 203, 129, 0.3); box-shadow: 0 0 10px rgba(14, 203, 129, 0.1); } 100% { border-color: rgba(14, 203, 129, 1); box-shadow: 0 0 20px rgba(14, 203, 129, 0.4); } }
+        @keyframes breatheRed { 0% { border-color: rgba(246, 70, 93, 0.3); box-shadow: 0 0 10px rgba(246, 70, 93, 0.1); } 100% { border-color: rgba(246, 70, 93, 1); box-shadow: 0 0 20px rgba(246, 70, 93, 0.4); } }
+        
+        /* Painel de Trade Ativo agora fixo no fundo (Substitui os botões) */
+        .active-trade { 
+            background: rgba(11, 14, 17, 0.6); 
+            border: 2px solid var(--green); 
+            padding: 15px; 
+            border-radius: 12px; 
+            text-align: center; 
+            display: none; 
+            width: 100%;
+            margin: 0;
+            animation: breatheGreen 1.5s infinite alternate ease-in-out; 
+        }
+        .active-trade.red { border-color: var(--red); animation: breatheRed 1.5s infinite alternate ease-in-out; }
         .active-trade p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600;}
         .active-trade h2 { font-size: 2.2rem; margin-bottom: 10px; font-weight: 900; letter-spacing: -1px; color: #fff;}
         .trade-details { display: flex; justify-content: space-between; font-size: 0.85rem; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-main);}
-        .order-book-container { display: flex; gap: 15px; margin: 15px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); padding: 15px; font-family: monospace; font-size: 0.8rem;}
-        .ob-col { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-        .ob-row { display: flex; justify-content: space-between; }
-        .ob-price-green { color: var(--green); font-weight: bold;}
-        .ob-price-red { color: var(--red); font-weight: bold;}
-        .ob-qty { color: var(--text-main); }
-        .ob-title { text-align: center; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: bold;}
-        
+
+        /* RESTO DO CSS ORIGINAL SIMPLIFICADO PARA ESPAÇO */
         .spot-grid { display: flex; flex-direction: column; gap: 10px; margin: 15px; }
         .spot-asset { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
         .spot-info { display: flex; flex-direction: column; gap: 3px; }
@@ -88,76 +202,158 @@
         .spot-qty { font-size: 0.85rem; color: var(--accent); font-weight: 600;}
         .spot-val { font-size: 0.8rem; color: var(--text-muted); }
         .btn-spot { background: var(--border-color); padding: 8px 15px; font-size: 0.8rem; color: #fff; border-radius: 6px;}
+        .spot-chart-container { display: flex; justify-content: center; align-items: center; margin: 20px 0 10px 0; }
+        .spot-legend { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;}
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 50%; }
 
-        /* === BANCO E CARTOES === */
-        .virtual-card { background: var(--card-bg); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; }
-        .virtual-card.pleno { background: linear-gradient(135deg, #102B20 0%, #05100B 100%); border-color: var(--green); }
-        .virtual-card.elite { background: linear-gradient(135deg, #111 0%, #000 100%); border-color: #333; }
-        .virtual-card.elite .card-brand, .virtual-card.elite .card-number, .virtual-card.elite .card-name { color: #d4af37; }
-        .virtual-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%); transform: rotate(30deg); }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; position: relative; z-index: 2;}
-        .card-brand { font-weight: 700; font-size: 1.1rem; font-style: italic; color: var(--text-main); transition: color 0.5s; }
-        .card-chip { width: 40px; height: 30px; background: linear-gradient(135deg, #e5b05c, #d4af37); border-radius: 6px; position: relative; z-index: 2;}
-        .card-number { font-size: 1.3rem; letter-spacing: 2px; font-weight: 500; margin-bottom: 20px; position: relative; z-index: 2;}
+        .virtual-card { background: linear-gradient(135deg, #13141a 0%, #000000 100%); border-radius: 16px; padding: 24px 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); border: 1px solid rgba(252, 213, 53, 0.2); position: relative; overflow: hidden; margin-bottom: 5px; }
+        .virtual-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%); transform: rotate(30deg); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; position: relative; z-index: 2;}
+        .card-chip { width: 45px; height: 32px; background: linear-gradient(135deg, #e5b05c, #d4af37); border-radius: 6px; position: relative; z-index: 2; box-shadow: inset 0px 0px 6px rgba(0,0,0,0.4);}
         .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2;}
-        .card-name { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.5s;}
-        .card-valid { font-size: 0.65rem; color: var(--text-muted); }
-        .balance-cards { display: flex; gap: 8px; justify-content: space-between;}
-        .bal-card { flex: 1; background: var(--bg-card); padding: 12px 8px; border-radius: 10px; border: 1px solid var(--border-color); text-align: center; display: flex; flex-direction: column; justify-content: center; }
-        .bal-card span { display: block; font-size: 0.65rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; line-height: 1.2;}
-        .bal-card strong { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-        .tx-container { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); overflow: hidden;}
-        .tx-tabs { display: flex; border-bottom: 1px solid var(--border-color); }
-        .tx-tab { flex: 1; text-align: center; padding: 15px 5px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; background: var(--bg-main); transition: 0.3s; display: flex; align-items: center; justify-content: center; line-height: 1.2;} 
-        .tx-tab.active { background: var(--bg-card); color: var(--text-main); border-bottom: 2px solid var(--accent);}
-        .tx-form { padding: 18px; display: flex; flex-direction: column; gap: 15px; }
-        .btn-process.withdraw-mode { background-color: var(--border-color); color: #fff;}
-        .exchange-rate-box { background: rgba(252, 213, 53, 0.1); border: 1px solid var(--accent); padding: 12px; border-radius: 8px; text-align: center; font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 5px;}
+        .card-valid { font-size: 0.65rem; color: var(--text-muted); font-family: 'Inter', sans-serif;}
+        .card-brand, .card-number, .card-name { font-family: 'Orbitron', sans-serif; background: linear-gradient(90deg, #d4af37, #FFF5C3, #d4af37); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: logoShine 3s linear infinite; text-shadow: 0px 0px 10px rgba(252, 213, 53, 0.15); position: relative; z-index: 2; }
+        .card-brand { font-size: 1.25rem; font-weight: 900; letter-spacing: 1.5px; }
+        .card-number { font-size: 1.4rem; letter-spacing: 3.5px; font-weight: 700; margin-bottom: 25px;}
+        .card-name { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;}
+        .card-rank-text { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); margin-left: 8px; text-transform: uppercase; letter-spacing: 1px;}
 
-        /* === RELATÓRIOS & MISSÕES === */
+        .balance-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;}
+        .bal-card { background: var(--bg-card); padding: 15px 12px; border-radius: 10px; border: 1px solid var(--border-color); text-align: left; display: flex; flex-direction: column; justify-content: center; }
+        .bal-card span { display: block; font-size: 0.65rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
+        .bal-card strong { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff;}
+        .bal-card strong.green-text { color: var(--green); }
+        .bal-card strong.accent-text { color: var(--accent); }
+        
+        .section-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; display: block; margin-top: 5px;}
+        .action-list { display: flex; gap: 15px; overflow-x: auto; padding: 5px 0 15px 0; scroll-snap-type: x mandatory; }
+        .action-list::-webkit-scrollbar { display: none; }
+        .action-btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 65px; scroll-snap-align: start; cursor: pointer; }
+        .action-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--bg-main); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: 0.3s; }
+        .action-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .action-btn-wrapper.active .action-icon { background: rgba(252, 213, 53, 0.1); border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+        .action-label { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
+        .action-btn-wrapper.active .action-label { color: var(--accent); }
+
+        .tx-form-box { background: transparent; border: none; padding: 10px 0; display: none; flex-direction: column; gap: 15px; animation: fadeIn 0.2s ease;}
+        .tx-form-box.active { display: flex; }
+        .bank-toggle-group { display: flex; gap: 5px; background: var(--bg-main); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .bank-toggle-btn { flex: 1; padding: 12px; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border-radius: 6px; transition: 0.3s; text-transform: uppercase;}
+        .bank-toggle-btn.active { background: var(--bg-card); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); border: 1px solid var(--border-color);}
+        .exchange-rate-box { background: rgba(252, 213, 53, 0.1); border: 1px solid var(--accent); padding: 12px; border-radius: 8px; text-align: center; font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 5px;}
+        .input-group { width: 100%; display: flex; flex-direction: column; gap: 8px;}
+        .input-group label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;}
+        .input-group input { width: 100%; background-color: var(--bg-main); border: 1px solid var(--border-color); color: #fff; padding: 14px; border-radius: 8px; font-size: 1rem; outline: none; transition: 0.3s; text-align: center; font-weight: 600;}
+        .input-group input:focus { border-color: var(--accent); }
+        .btn-process { background-color: var(--green); width: 100%; margin-top: 10px;}
+        .btn-process.withdraw-mode { background-color: var(--border-color); color: #fff;}
+
+        .stats-dashboard { display: flex; gap: 10px; }
+        .stat-box { flex: 1; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; text-align: center; display: flex; flex-direction: column; justify-content: center;}
+        .stat-box span { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 8px;}
+        .stat-box strong { font-size: 1.5rem; color: var(--accent); }
+        .report-section { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); padding: 18px; flex: 1;}
+        .report-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 12px;}
+        .report-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-height: 300px; overflow-y: auto;}
+        .report-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .report-info span { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;}
+        
         .quest-container { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--accent); padding: 15px;}
-        .quest-title { font-size: 0.85rem; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;}
+        .quest-title { font-size: 0.85rem; color: var(--accent); font-weight: 900; text-transform: uppercase; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;}
+        .streak-badge { background: rgba(247, 147, 26, 0.15); color: #F7931A; padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; border: 1px solid #F7931A; letter-spacing: 0.5px;}
         .quest-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05);}
         .quest-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none;}
         .quest-desc { font-size: 0.85rem; color: #fff; font-weight: 500;}
         .quest-reward { font-size: 0.75rem; color: var(--green); font-weight: 700;}
         .quest-prog { width: 70px; height: 8px; background: var(--bg-main); border-radius: 4px; overflow: hidden; position: relative;}
         .quest-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.5s ease;}
-        .btn-claim { background: var(--accent); color: #000; padding: 6px 12px; font-size: 0.75rem; font-weight: 800; border-radius: 6px; border: none; cursor: pointer;}
-        
-        .stats-dashboard { display: flex; gap: 10px; }
-        .stat-box { flex: 1; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; text-align: center; display: flex; flex-direction: column; justify-content: center;}
-        .stat-box span { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 8px;}
-        .stat-box strong { font-size: 1.5rem; color: var(--accent); }
+        .btn-claim { background: var(--accent); color: #000; padding: 6px 12px; font-size: 0.75rem; font-weight: 800; border-radius: 6px; border: none; cursor: pointer; box-shadow: 0 0 10px rgba(252, 213, 53, 0.4);}
 
-        .report-section { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); padding: 18px; flex: 1;}
-        .report-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 12px;}
-        .report-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-height: 300px; overflow-y: auto;}
-        .report-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .report-info span { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;}
-
-        /* MODAIS E OVERLAYS */
         .onboarding-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(17, 17, 20, 0.85); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 1000; }
         .onboarding-modal { background: var(--bg-card); border: 1px solid var(--accent); padding: 30px 20px; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 10px 40px rgba(252, 213, 53, 0.15); display: flex; flex-direction: column; max-height: 85vh;}
         .ob-header { text-align: center; margin-bottom: 25px; }
-        .ob-header h2 { font-size: 1.5rem; color: #fff; margin-bottom: 5px;}
-        .ob-header h2 span { color: var(--accent); }
+        .ob-header h2 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: #fff; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1.5px;}
+        .ob-header h2 span { background: linear-gradient(90deg, #FCD535, #FFF5C3, #FCD535); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: logoShine 3s linear infinite;}
         .ob-form { display: flex; flex-direction: column; gap: 15px; }
         .ob-btn { background: linear-gradient(135deg, var(--accent), #d4af37); color: #000; border: none; padding: 16px; border-radius: 8px; font-size: 1rem; font-weight: 800; margin-top: 10px; cursor: pointer; width: 100%;}
         
-        .tx-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(17, 17, 20, 0.95); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 10000; }
-        .spinner { width: 50px; height: 50px; border: 4px solid var(--border-color); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;}
-        .check-icon { display: none; font-size: 4rem; color: var(--green); margin-bottom: 10px; }
-        .tx-status { font-size: 1.2rem; font-weight: 600; text-align: center; color: #fff;}
-        .tx-substatus { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; text-align: center;}
+        .market-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(11, 14, 17, 0.85); backdrop-filter: blur(5px); display: none; flex-direction: column; justify-content: flex-end; z-index: 10000; }
+        .market-bottom-sheet { background: var(--bg-card); border-top: 1px solid var(--border-color); border-radius: 24px 24px 0 0; padding: 25px 20px; box-shadow: 0 -10px 40px rgba(0,0,0,0.8); animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .sheet-drag-handle { width: 40px; height: 5px; background: var(--border-color); border-radius: 3px; margin: 0 auto 20px auto; }
+        .market-grid-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 10px; }
+        .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .market-btn { background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px 10px; text-align: center; font-weight: 700; color: #fff; cursor: pointer; transition: 0.2s; font-size: 0.85rem;}
+        .market-btn.active { background: rgba(252, 213, 53, 0.1); border-color: var(--accent); color: var(--accent); }
         
+        .tx-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(11, 14, 17, 0.96); backdrop-filter: blur(10px); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 10000; }
+        .spinner { width: 62px; height: 62px; border: 4px solid rgba(252, 213, 53, 0.15); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite; margin-bottom: 25px;}
+        .check-icon { display: none; width: 60px; height: 60px; background: var(--green); border-radius: 50%; color: #000; font-size: 2.2rem; font-weight: 900; line-height: 60px; text-align: center; margin-bottom: 25px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; box-shadow: 0 0 25px rgba(14, 203, 129, 0.55);}
+        .tx-status { font-size: 1.35rem; font-weight: 700; text-align: center; color: #fff; letter-spacing: 0.5px;}
+        .tx-substatus { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; text-align: center; max-width: 80%; line-height: 1.4; transition: all 0.3s ease;}
+        
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         ::-webkit-scrollbar { width: 0px; }
     </style>
 </head>
-<body>
+<body id="app-body">
 
-    <!-- MODAL DE BOAS VINDAS -->
+    <!-- === SIDEBAR MENU === -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-avatar" id="sidebar-avatar-initial">V</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-name" id="sidebar-name">VISITANTE</div>
+                <div class="rank-badge" id="sidebar-rank" style="align-self: flex-start; margin-top:2px;">INICIANTE</div>
+            </div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <a class="sidebar-link active" id="link-trade" onclick="switchTab('trade')">
+                <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Mercados (Futures)
+            </a>
+            <a class="sidebar-link" id="link-finance" onclick="switchTab('finance')">
+                <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> Banco & Cartão
+            </a>
+            <a class="sidebar-link" id="link-spot" onclick="switchTab('spot')">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Carteira Spot (Hold)
+            </a>
+            <a class="sidebar-link" id="link-history" onclick="switchTab('history')">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Relatórios & Missões
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="btn-danger-outline" onclick="hardResetAccount()">Apagar Conta</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <button class="menu-toggle-btn" onclick="openSidebar()">
+                <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="logo">Elite<span>Trade</span></div>
+        </div>
+        <div class="header-actions">
+            <button class="privacy-btn" id="btn-privacy" onclick="togglePrivacy()" title="Ocultar Saldos">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker-mask"></div>
+        <div class="ticker-live-badge"><div class="dot"></div> LIVE</div>
+        <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <!-- MODAL INICIAL (ONBOARDING) -->
     <div class="onboarding-overlay" id="onboarding-overlay" style="display: none;">
         <div class="onboarding-modal">
             <div class="ob-header">
@@ -166,29 +362,24 @@
             </div>
             <div class="ob-form">
                 <div class="row">
-                    <div class="input-group"><label>Nome</label><input type="text" id="ob-fname" value="Kelvin"></div>
+                    <div class="input-group"><label>Nome</label><input type="text" id="ob-fname" placeholder="Seu Nome"></div>
                     <div class="input-group"><label>Sobrenome</label><input type="text" id="ob-lname" placeholder="Opcional"></div>
                 </div>
-                <div class="input-group">
-                    <label style="color: var(--accent);">Conta Corrente (BRL)</label>
-                    <input type="text" inputmode="numeric" id="ob-checking" value="5.000,00" oninput="maskCurrency(this)">
-                </div>
+                <div class="input-group"><label style="color: var(--accent);">Conta Corrente (BRL)</label><input type="text" inputmode="numeric" id="ob-checking" value="0,00" oninput="maskCurrency(this)"></div>
                 <div class="row">
                     <div class="input-group"><label>Corretora (BRL)</label><input type="text" inputmode="numeric" id="ob-balance" value="0,00" oninput="maskCurrency(this)"></div>
-                    <div class="input-group"><label>Limite Cartão</label><input type="text" inputmode="numeric" id="ob-credit" value="9.000,00" oninput="maskCurrency(this)"></div>
+                    <div class="input-group"><label>Limite Cartão</label><input type="text" inputmode="numeric" id="ob-credit" value="0,00" oninput="maskCurrency(this)"></div>
                 </div>
                 <button class="ob-btn" onclick="finishOnboarding()">ACESSAR PLATAFORMA</button>
             </div>
         </div>
     </div>
 
-    <!-- ALERTA / BACKUP MODAL -->
+    <!-- ALERTA MODAL -->
     <div class="onboarding-overlay" id="custom-alert-overlay" style="display: none; z-index: 10001;">
         <div class="onboarding-modal" style="text-align: center; padding: 30px 20px;">
-            <div class="ob-header" style="margin-bottom: 20px;">
-                <h2>Elite<span>Trade</span> PRO</h2>
-            </div>
-            <p id="custom-alert-msg" style="color: #fff; font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5;"></p>
+            <div class="ob-header" style="margin-bottom: 20px;"><h2>Elite<span>Trade</span> PRO</h2></div>
+            <p id="custom-alert-msg" style="color: #fff; font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5; white-space: pre-wrap;"></p>
             <textarea id="backup-input" style="display:none; width:100%; height:120px; background:var(--bg-main); border:1px solid var(--border-color); color:#fff; padding:12px; border-radius:8px; margin-bottom:20px; font-family:monospace; font-size:0.8rem;"></textarea>
             <div style="display: flex; gap: 10px; justify-content: center; width: 100%;">
                 <button class="ob-btn" id="btn-alert-cancel" style="display: none; background: #2B3139; color: #fff; box-shadow: none; flex: 1;" onclick="document.getElementById('custom-alert-overlay').style.display='none';">CANCELAR</button>
@@ -197,23 +388,42 @@
         </div>
     </div>
 
-    <!-- MODAL DE SELEÇÃO CUSTOMIZADA -->
-    <div class="onboarding-overlay" id="custom-select-overlay" style="display: none; z-index: 10000;">
-        <div class="onboarding-modal">
-            <h3 id="custom-select-title" style="color:#fff; margin-bottom:20px; font-size: 1.2rem; text-align: center;">Selecione</h3>
-            <div id="custom-select-options" style="display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 5px;"></div>
-            <button class="ob-btn" onclick="document.getElementById('custom-select-overlay').style.display='none';" style="width: 100%; background: #2B3139; border: none; color: #fff; margin-top: 20px; box-shadow: none;">CANCELAR</button>
+    <!-- MARKET MODAL -->
+    <div class="market-modal-overlay" id="market-modal-overlay">
+        <div class="market-bottom-sheet">
+            <div class="sheet-drag-handle"></div>
+            <h3 style="color:#fff; margin-bottom: 20px; font-family:'Orbitron', sans-serif; text-align: center;">Trocar Ativo</h3>
+            <div class="market-grid-title">Mercado Nacional (BRL)</div>
+            <div class="market-grid">
+                <div class="market-btn active" id="mbtn-BTCBRL" onclick="selectMarket('BTCBRL', 'Bitcoin (BTC/BRL)')">BTC/BRL</div>
+                <div class="market-btn" id="mbtn-ETHBRL" onclick="selectMarket('ETHBRL', 'Ethereum (ETH/BRL)')">ETH/BRL</div>
+                <div class="market-btn" id="mbtn-SOLBRL" onclick="selectMarket('SOLBRL', 'Solana (SOL/BRL)')">SOL/BRL</div>
+            </div>
+            <div class="market-grid-title" style="margin-top:20px;">Mercado Global (USD)</div>
+            <div class="market-grid">
+                <div class="market-btn" id="mbtn-BTCUSDT" onclick="selectMarket('BTCUSDT', 'Bitcoin (BTC/USD)')">BTC/USD</div>
+                <div class="market-btn" id="mbtn-ETHUSDT" onclick="selectMarket('ETHUSDT', 'Ethereum (ETH/USD)')">ETH/USD</div>
+                <div class="market-btn" id="mbtn-DOGEUSDT" onclick="selectMarket('DOGEUSDT', 'Dogecoin (DOGE/USD)')">DOGE/USD</div>
+                <div class="market-btn" id="mbtn-XRPUSDT" onclick="selectMarket('XRPUSDT', 'Ripple (XRP/USD)')">XRP/USD</div>
+            </div>
+            <button class="ob-btn" onclick="playSound('click'); document.getElementById('market-modal-overlay').style.display='none'" style="margin-top: 25px; background: #2B3139; color: #fff; box-shadow: none;">CANCELAR</button>
         </div>
     </div>
 
-    <!-- MODAL SPOT BUY/SELL -->
+    <select id="asset-select" style="display:none;">
+        <option value="BTCBRL">Bitcoin (BTC/BRL)</option>
+        <option value="ETHBRL">Ethereum (ETH/BRL)</option>
+        <option value="SOLBRL">Solana (SOL/BRL)</option>
+        <option value="BTCUSDT">Bitcoin (BTC/USD)</option>
+        <option value="ETHUSDT">Ethereum (ETH/USD)</option>
+        <option value="DOGEUSDT">Dogecoin (DOGE/USD)</option>
+        <option value="XRPUSDT">Ripple (XRP/USD)</option>
+    </select>
+
     <div class="onboarding-overlay" id="spot-modal-overlay" style="display: none; z-index: 9000;">
         <div class="onboarding-modal">
             <div class="ob-header"><h2 id="spot-modal-title">Comprar BTC</h2></div>
-            <div class="input-group">
-                <label id="spot-modal-label">Quantos Reais (BRL) investir?</label>
-                <input type="text" inputmode="numeric" id="spot-amount" placeholder="0,00" oninput="maskCurrency(this)">
-            </div>
+            <div class="input-group"><label id="spot-modal-label">Quantos Reais (BRL) investir?</label><input type="text" inputmode="numeric" id="spot-amount" placeholder="0,00" oninput="maskCurrency(this)"></div>
             <div class="row" style="margin-top:25px; width: 100%;">
                 <button class="ob-btn" style="background:#2B3139; color:#fff; box-shadow:none; flex: 1;" onclick="document.getElementById('spot-modal-overlay').style.display='none';">CANCELAR</button>
                 <button class="ob-btn" id="btn-spot-confirm" style="flex: 1;" onclick="confirmSpotTrade()">CONFIRMAR</button>
@@ -221,184 +431,197 @@
         </div>
     </div>
 
-    <!-- HEADER & TABS -->
-    <div class="header">
-        <div class="logo">Elite<span>Trade</span></div>
-        <div class="rank-badge" id="header-rank">INICIANTE</div>
-    </div>
-    
-    <div class="tabs">
-        <div class="tab active" onclick="switchTab('trade')" id="tab-trade">Mercados</div>
-        <div class="tab" onclick="switchTab('spot')" id="tab-spot">Spot (Hold)</div>
-        <div class="tab" onclick="switchTab('finance')" id="tab-finance">Banco & Câmbio</div>
-        <div class="tab" onclick="switchTab('history')" id="tab-history">Relatórios</div>
-    </div>
-
-    <!-- === VIEW 1: TRADING === -->
+    <!-- === VIEW 1: TRADING (TELA CHEIA IMERSIVA) === -->
     <div class="view-section active" id="view-trade">
-        <div class="finance-panel">
+        
+        <!-- Painel Fino do Topo -->
+        <div id="trade-top-panel">
             <div class="market-selector">
-                <select id="asset-select" style="display:none;" onchange="changeMarket()">
-                    <optgroup label="Mercado Nacional (BRL)">
-                        <option value="BTCBRL">Bitcoin (BTC/BRL)</option>
-                        <option value="ETHBRL">Ethereum (ETH/BRL)</option>
-                        <option value="SOLBRL">Solana (SOL/BRL)</option>
-                    </optgroup>
-                    <optgroup label="Mercado Global (USD)">
-                        <option value="BTCUSDT">Bitcoin (BTC/USD)</option>
-                        <option value="ETHUSDT">Ethereum (ETH/USD)</option>
-                        <option value="DOGEUSDT">Dogecoin (DOGE/USD)</option>
-                        <option value="XRPUSDT">Ripple (XRP/USD)</option>
-                    </optgroup>
-                </select>
-                <div class="custom-select-btn" id="fake-asset-select" onclick="openCustomSelect('asset-select', 'Selecione o Mercado')"></div>
+                <div class="custom-select-btn" id="fake-asset-btn" onclick="openMarketSheet()" style="padding: 6px 10px;">Bitcoin (BTC) <span style="color:var(--accent); font-size:0.75rem;">▼</span></div>
             </div>
             <div class="live-price-box" id="live-price">Carregando...</div>
         </div>
 
-        <div class="finance-panel" style="margin-top:0;">
-            <div class="wallet-display">
-                <div class="finance-item">
-                    <span>Corretora (BRL)</span>
-                    <strong id="disp-broker-brl-top" style="color: #fff;">R$ 0,00</strong>
-                </div>
-                <div class="finance-item">
-                    <span>Corretora (USD)</span>
-                    <strong id="disp-broker-usd-top" class="usd-text">US$ 0,00</strong>
-                </div>
-            </div>
+        <!-- Wrapper do Gráfico (Flex 1 empurra o rodapé para baixo) -->
+        <div class="chart-wrapper">
+            <!-- O Gráfico em si (ocupa 100% do wrapper) -->
+            <div class="chart-container" id="tradingview-widget"></div>
         </div>
 
-        <div class="chart-container" id="tradingview-widget"></div>
+        <!-- PAINEL INFERIOR FIXADO NO RODAPÉ -->
+        <!-- Agora ele alterna entre exibir os botões de controle OU o trade ativo, deixando o gráfico limpo! -->
+        <div class="order-panel">
+            
+            <!-- Grupo 1: Controles de Nova Ordem (Oculto se tiver trade aberto) -->
+            <div id="order-form-inputs">
+                <div class="controls-row">
+                    <div class="control-box">
+                        <!-- Funções de TOQUE contínuo adicionadas aqui (Segurar o botão) -->
+                        <button class="control-btn" 
+                                onpointerdown="startAdjust('lev', -1)" 
+                                onpointerup="stopAdjust()" 
+                                onpointerleave="stopAdjust()" 
+                                onpointercancel="stopAdjust()" 
+                                oncontextmenu="return false;">-</button>
+                        <div class="control-info">
+                            <span class="control-label">Alavancagem</span>
+                            <span class="control-value" id="display-lev">10x</span>
+                        </div>
+                        <button class="control-btn" 
+                                onpointerdown="startAdjust('lev', 1)" 
+                                onpointerup="stopAdjust()" 
+                                onpointerleave="stopAdjust()" 
+                                onpointercancel="stopAdjust()" 
+                                oncontextmenu="return false;">+</button>
+                    </div>
 
-        <div class="order-book-container">
-            <div class="ob-col">
-                <div class="ob-title">Compradores</div>
-                <div id="ob-bids-list"></div>
-            </div>
-            <div class="ob-col">
-                <div class="ob-title">Vendedores</div>
-                <div id="ob-asks-list"></div>
-            </div>
-        </div>
-
-        <div id="active-trade-panel" class="active-trade">
-            <p id="trade-status-text">LUCRO / PREJUÍZO</p>
-            <h2 id="floating-pnl">0,00</h2>
-            <div class="trade-details">
-                <div>Entrada: <span id="trade-entry">0.00</span></div>
-                <div>Lote: <span id="trade-lev">10x</span></div>
-            </div>
-            <button class="btn-close" onclick="closeTrade(false, false)">FECHAR POSIÇÃO</button>
-        </div>
-
-        <div class="order-panel" id="order-form">
-            <div class="input-group">
-                <label><span>Multiplicador</span> <span id="lev-display" style="color: var(--accent);">10x</span></label>
-                <input type="range" min="1" max="100" value="10" class="leverage-slider" id="leverage-slider" oninput="updateLevDisplay()">
-                <div class="lev-marks"><span>1x</span><span>50x</span><span>100x</span></div>
-            </div>
-            <div class="row">
-                <div class="input-group">
-                    <label style="color: var(--green);">Take Profit</label>
-                    <input type="number" id="tp-val" placeholder="Opcional" step="any">
+                    <div class="control-box">
+                        <!-- Funções de TOQUE contínuo adicionadas aqui (Segurar o botão) -->
+                        <button class="control-btn" 
+                                onpointerdown="startAdjust('amt', -10)" 
+                                onpointerup="stopAdjust()" 
+                                onpointerleave="stopAdjust()" 
+                                onpointercancel="stopAdjust()" 
+                                oncontextmenu="return false;">-</button>
+                        <div class="control-info">
+                            <span class="control-label">Investimento</span>
+                            <span class="control-value" id="display-amt">R$ 50,00</span>
+                        </div>
+                        <button class="control-btn" 
+                                onpointerdown="startAdjust('amt', 10)" 
+                                onpointerup="stopAdjust()" 
+                                onpointerleave="stopAdjust()" 
+                                onpointercancel="stopAdjust()" 
+                                oncontextmenu="return false;">+</button>
+                    </div>
                 </div>
-                <div class="input-group">
-                    <label style="color: var(--red);">Stop Loss</label>
-                    <input type="number" id="sl-val" placeholder="Opcional" step="any">
+
+                <div class="action-row">
+                    <button class="btn-action btn-sell-img" onclick="openTrade('SELL')">
+                        <span class="btn-label">VENDER</span>
+                    </button>
+                    <button class="btn-action btn-buy-img" onclick="openTrade('BUY')">
+                        <span class="btn-label">COMPRAR</span>
+                    </button>
                 </div>
             </div>
-            <div class="btn-row">
-                <button class="btn-buy" onclick="openTrade('BUY')">COMPRAR</button>
-                <button class="btn-sell" onclick="openTrade('SELL')">VENDER</button>
+
+            <!-- Grupo 2: Painel de Trade Ativo (Mostrado apenas se a ordem estiver rolando) -->
+            <div id="active-trade-panel" class="active-trade">
+                <p id="trade-status-text">LUCRO / PREJUÍZO</p>
+                <h2 id="floating-pnl">0,00</h2>
+                <div class="trade-details">
+                    <div>Entrada: <span id="trade-entry">0.00</span></div>
+                    <div>Lote: <span id="trade-lev">10x</span></div>
+                </div>
+                <button class="btn-close" onclick="closeTrade(false, false)">FECHAR POSIÇÃO</button>
             </div>
+
         </div>
     </div>
 
-    <!-- === VIEW 2: SPOT === -->
-    <div class="view-section" id="view-spot">
-        <div class="finance-wrapper">
-            <div class="finance-panel" style="margin: 0; display:flex; flex-direction:column; align-items:center;">
-                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Patrimônio em Cripto</span>
-                <strong id="spot-total-value" style="font-size: 1.8rem; color: var(--accent);">R$ 0,00</strong>
-            </div>
-            <div class="spot-grid" id="spot-list"></div>
-        </div>
-    </div>
-
-    <!-- === VIEW 3: BANCO === -->
+    <!-- === VIEW 2: BANCO === -->
     <div class="view-section" id="view-finance">
         <div class="finance-wrapper">
+            
             <div class="virtual-card" id="my-virtual-card">
                 <div class="card-top">
-                    <div class="card-brand">EliteBank <span id="card-rank-text" style="font-weight: 300; font-size: 0.8rem; margin-left:5px;">Standard</span></div>
+                    <div class="card-brand">EliteBank<span class="card-rank-text" id="card-rank-text">Premium</span></div>
                     <svg width="30" height="20" viewBox="0 0 30 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative; z-index:2;"><circle cx="10" cy="10" r="10" fill="#EB001B" opacity="0.8"/><circle cx="20" cy="10" r="10" fill="#F79E1B" opacity="0.8"/></svg>
                 </div>
                 <div class="card-chip"></div>
                 <div class="card-number">**** **** **** 4992</div>
                 <div class="card-bottom">
-                    <div class="card-name" id="display-card-name">KELVIN</div>
+                    <div class="card-name" id="display-card-name">VISITANTE</div>
                     <div class="card-valid">VAL<br>12/32</div>
                 </div>
             </div>
 
             <div class="balance-cards">
-                <div class="bal-card"><span>Cofre (BRL)</span><strong id="disp-checking-main" style="color: var(--accent);">R$ 0,00</strong></div>
-                <div class="bal-card"><span>Trade (BRL)</span><strong id="disp-broker-brl-main">R$ 0,00</strong></div>
-                <div class="bal-card" style="border-color: var(--usd-color);"><span>Trade (USD)</span><strong id="disp-broker-usd-main" class="usd-text">US$ 0,00</strong></div>
+                <div class="bal-card"><span>Conta (Débito)</span><strong id="disp-checking-main" class="hide-val accent-text">R$ 0,00</strong></div>
+                <div class="bal-card">
+                    <span style="display:flex; justify-content:space-between;">Limite Disp. <b id="disp-fatura-mini" class="hide-val" style="color:var(--red); font-size:0.55rem;">Fat: R$ 0,00</b></span>
+                    <strong id="disp-credit-main" class="hide-val">R$ 0,00</strong>
+                </div>
+                <div class="bal-card"><span>Corretora (BRL)</span><strong id="disp-broker-brl-main" class="hide-val green-text">R$ 0,00</strong></div>
+                <div class="bal-card" style="border-color: var(--usd-color);"><span>Corretora (USD)</span><strong id="disp-broker-usd-main" class="hide-val usd-text">US$ 0,00</strong></div>
             </div>
 
-            <div class="tx-container">
-                <div class="tx-tabs">
-                    <div class="tx-tab active" id="tab-tx-broker" onclick="setTxMode('broker')">Transferências</div>
-                    <div class="tx-tab" id="tab-tx-exchange" onclick="setTxMode('exchange')" style="color: var(--usd-color);">Mesa de Câmbio</div>
-                    <div class="tx-tab" id="tab-tx-checking" onclick="setTxMode('checking')">Conta & PIX</div>
-                </div>
+            <div class="new-tx-container">
+                <span class="section-label">Ações Rápidas</span>
                 
-                <div class="tx-form">
-                    <div class="exchange-rate-box" id="exchange-rate-box" style="display: none;">
-                        1 USD = <span id="live-exchange-rate">R$ 0,00</span>
+                <div class="action-list">
+                    <div class="action-btn-wrapper active" id="btn-menu-deposit" onclick="openBankMenu('deposit')">
+                        <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+                        <span class="action-label">Depósito</span>
                     </div>
-                    
+                    <div class="action-btn-wrapper" id="btn-menu-withdraw" onclick="openBankMenu('withdraw')">
+                        <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+                        <span class="action-label">Resgate</span>
+                    </div>
+                    <div class="action-btn-wrapper" id="btn-menu-exchange" onclick="openBankMenu('exchange')">
+                        <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+                        <span class="action-label">Câmbio</span>
+                    </div>
+                    <div class="action-btn-wrapper" id="btn-menu-card" onclick="openBankMenu('card')">
+                        <div class="action-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                        <span class="action-label">Cartão</span>
+                    </div>
+                </div>
+
+                <div class="tx-form-box active" id="form-deposit">
+                    <div class="bank-toggle-group">
+                        <div class="bank-toggle-btn active" id="tog-dep-deb" onclick="setBankOpt('deposit', 'deb')">Débito</div>
+                        <div class="bank-toggle-btn" id="tog-dep-cred" onclick="setBankOpt('deposit', 'cred')">Crédito</div>
+                    </div>
+                    <div class="input-group"><label>Valor do Depósito (R$)</label><input type="text" inputmode="numeric" id="val-deposit" placeholder="0,00" oninput="maskCurrency(this)"></div>
+                    <button class="btn-process" onclick="execBankTx('deposit')">CONFIRMAR DEPÓSITO</button>
+                </div>
+
+                <div class="tx-form-box" id="form-withdraw">
+                    <div class="bank-toggle-group">
+                        <div class="bank-toggle-btn active" style="pointer-events:none;">Para Conta Débito</div>
+                    </div>
+                    <div class="input-group"><label>Valor do Resgate (R$)</label><input type="text" inputmode="numeric" id="val-withdraw" placeholder="0,00" oninput="maskCurrency(this)"></div>
+                    <button class="btn-process withdraw-mode" onclick="execBankTx('withdraw')">CONFIRMAR RESGATE</button>
+                </div>
+
+                <div class="tx-form-box" id="form-exchange">
+                    <span class="section-label" style="text-align: center;">Câmbio na Corretora (BRL ↔ USD)</span>
+                    <div class="bank-toggle-group">
+                        <div class="bank-toggle-btn active" id="tog-exc-buy" onclick="setBankOpt('exchange', 'buy')">BRL ➔ USD</div>
+                        <div class="bank-toggle-btn" id="tog-exc-sell" onclick="setBankOpt('exchange', 'sell')">USD ➔ BRL</div>
+                    </div>
+                    <div class="exchange-rate-box">1 USD = <span id="bank-live-rate">R$ 0,00</span></div>
+                    <div class="input-group"><label id="lbl-exchange">Reais a converter (R$)</label><input type="text" inputmode="numeric" id="val-exchange" placeholder="0,00" oninput="maskCurrency(this)"></div>
+                    <button class="btn-process" onclick="execBankTx('exchange')">EXECUTAR CÂMBIO</button>
+                </div>
+
+                <div class="tx-form-box" id="form-card">
+                    <div class="exchange-rate-box" style="border-color: var(--red); color: var(--red);">
+                        Fatura Pendente: <span id="fatura-pendente-val" class="hide-val">R$ 0,00</span>
+                    </div>
                     <div class="input-group">
-                        <label>Operação</label>
-                        <select id="tx-action" style="display:none;" onchange="updateTxUI()"></select>
-                        <div class="custom-select-btn" id="fake-tx-action" onclick="openCustomSelect('tx-action', 'Operação')"></div>
+                        <label>Pagar Parcela ou Total (R$)</label>
+                        <input type="text" inputmode="numeric" id="val-card" placeholder="0,00" oninput="maskCurrency(this)">
                     </div>
-                    
-                    <div class="input-group" id="group-method" style="display:none;">
-                        <label>Origem/Método</label>
-                        <select id="tx-method" style="display:none;" onchange="updateInstallmentUI()"></select>
-                        <div class="custom-select-btn" id="fake-tx-method" onclick="openCustomSelect('tx-method', 'Origem')"></div>
-                    </div>
-                    
-                    <div class="input-group">
-                        <label id="label-amount">Valor (R$)</label>
-                        <input type="text" inputmode="numeric" id="tx-amount" placeholder="0,00" oninput="maskCurrency(this); updateInstallmentUI()">
-                    </div>
-                    
-                    <div class="input-group" id="installments-group" style="display: none;">
-                        <label>Parcelas</label>
-                        <select id="tx-installments" style="display:none;"></select>
-                        <div class="custom-select-btn" id="fake-tx-installments" onclick="openCustomSelect('tx-installments', 'Parcelamento')"></div>
-                    </div>
-                    
-                    <button class="btn-process" id="btn-process" onclick="processTransaction()">Confirmar</button>
+                    <button class="btn-process" onclick="execBankTx('card')" style="background: var(--accent); color: #000;">PAGAR FATURA</button>
                 </div>
             </div>
             
-            <div class="report-section">
+            <div class="report-section" style="margin-top: 10px;">
                 <div class="report-header"><span>EXTRATO BANCÁRIO</span></div>
                 <ul class="report-list" id="report-list"></ul>
             </div>
         </div>
     </div>
 
-    <!-- === VIEW 4: RELATÓRIOS === -->
+    <!-- === VIEW 3: RELATÓRIOS === -->
     <div class="view-section" id="view-history">
         <div class="finance-wrapper">
+            
             <div class="quest-container" id="quest-container">
-                <div class="quest-title">Missões Diárias <span style="font-size:0.65rem; color:var(--text-muted);">Renova às 00:00</span></div>
+                <div class="quest-title">Missões Diárias <span id="quest-streak-display" class="streak-badge">🔥 1 Dias</span></div>
                 <div id="quests-list"></div>
             </div>
 
@@ -406,578 +629,433 @@
                 <div class="stat-box"><span>Taxa de Acerto</span><strong id="stat-winrate">0%</strong></div>
                 <div class="stat-box"><span>Trades</span><strong id="stat-wl" style="color:#fff;">0</strong></div>
             </div>
-
+            
             <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 15px;">
                 <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 15px; display: block;">CURVA DE PATRIMÔNIO (GLOBAL)</span>
                 <canvas id="equity-chart" style="width: 100%; height: 160px;"></canvas>
             </div>
-
+            
             <div class="report-section">
                 <div class="report-header"><span>DIÁRIO DE TRADES</span></div>
                 <ul class="report-list" id="trade-history-list"></ul>
             </div>
-
             <div style="display: flex; gap: 10px; margin-top: 10px;">
                 <button class="ob-btn" style="font-size:0.8rem; padding:12px; background:#2B3139; color:#fff; border:1px solid var(--accent); box-shadow:none; flex:1;" onclick="exportBackup()">Gerar Backup</button>
                 <button class="ob-btn" style="font-size:0.8rem; padding:12px; background:var(--accent); color:#000; box-shadow:none; flex:1;" onclick="importBackupPrompt()">Carregar Backup</button>
             </div>
-            
-            <div style="text-align:center; margin-top:20px;">
-                <button onclick="hardResetAccount()" style="background: transparent; color: var(--red); border: 1px solid var(--red); padding: 10px; width: 100%; font-size: 0.8rem;">⚠️ APAGAR CONTA TOTALMENTE</button>
-            </div>
         </div>
     </div>
 
-    <!-- TELA DE CARREGAMENTO DAS TRANSAÇÕES -->
+    <!-- === VIEW 4: SPOT === -->
+    <div class="view-section" id="view-spot">
+        <div class="finance-wrapper">
+            <div class="finance-panel" style="margin: 0; display:flex; flex-direction:column; align-items:center;">
+                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Patrimônio em Cripto</span>
+                <strong id="spot-total-value" class="hide-val" style="font-size: 1.8rem; color: var(--accent);">R$ 0,00</strong>
+                
+                <div class="spot-chart-container">
+                    <canvas id="spot-doughnut-chart" width="180" height="180"></canvas>
+                </div>
+                <div class="spot-legend" id="spot-legend"></div>
+            </div>
+            <div class="spot-grid" id="spot-list"></div>
+        </div>
+    </div>
+
+    <!-- TELA DE PROCESSAMENTO -->
     <div class="tx-overlay" id="tx-overlay">
         <div class="spinner" id="tx-spinner"></div>
         <div class="check-icon" id="tx-check">✓</div>
-        <div class="tx-status" id="tx-msg">Processando...</div>
-        <div class="tx-substatus" id="tx-submsg"></div>
+        <div class="tx-status" id="tx-msg">Iniciando Conexão...</div>
+        <div class="tx-substatus" id="tx-submsg">Estabelecendo canal seguro (SSL 256-bit)</div>
     </div>
 
-    <!-- SCRIPT OFICIAL DO TRADINGVIEW -->
     <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-    
     <script>
-        // === MOTOR CENTRAL DE ESTADO (LOCAL OFFLINE) ===
-        let AppState = {
-            user: 'KELVIN',
-            checking: 5000,
-            brokerBRL: 0,
-            brokerUSD: 0,
-            credit: 9000,
-            spot: { BTC: 0, ETH: 0, SOL: 0, DOGE: 0, SHIB: 0, XRP: 0 },
-            stats: { wins: 0, losses: 0 },
-            reports: [],
-            trades: [],
-            equity: [],
-            quests: { date: '', list: [] }
-        };
+        let AppState = { user: 'VISITANTE', checking: 0, brokerBRL: 0, brokerUSD: 0, creditTotal: 0, credit: 0, debitVolume: 0, spot: { BTC: 0, ETH: 0, SOL: 0, DOGE: 0, XRP: 0 }, stats: { wins: 0, losses: 0 }, reports: [], trades: [], equity: [], quests: { date: '', streak: 1, list: [] } };
+        let globalPrices = { BTCBRL:0, ETHBRL:0, SOLBRL:0, DOGEBRL:0, XRPBRL:0, USDTBRL:5.50 };
 
-        let globalPrices = { BTCBRL:0, ETHBRL:0, SOLBRL:0, DOGEBRL:0, SHIBBRL:0, XRPBRL:0, USDTBRL:5.50 };
+        // === VARIÁVEIS DO NOVO PAINEL DE TRADING ===
+        let tradeLeverage = 10;
+        let tradeAmount = 50.00;
 
-        function saveState() {
-            localStorage.setItem('elite_pro_data_v8', JSON.stringify(AppState));
-        }
+        // === HELPERS DE SEGURANÇA MÁXIMA ===
+        function safeSetText(id, text) { const el = document.getElementById(id); if (el) el.innerText = text; }
+        function safeSetHTML(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
 
+        function saveState() { localStorage.setItem('elite_pro_data_v8', JSON.stringify(AppState)); }
         function loadLocalState() {
-            try {
-                const raw = localStorage.getItem('elite_pro_data_v8');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    AppState = { ...AppState, ...parsed };
-                    
-                    // FORÇAR NÚMEROS REAIS (CORREÇÃO DO BUG DO PATRIMÔNIO)
-                    AppState.checking = parseFloat(AppState.checking) || 0;
-                    AppState.brokerBRL = parseFloat(AppState.brokerBRL) || 0;
-                    AppState.brokerUSD = parseFloat(AppState.brokerUSD) || 0;
-                    AppState.credit = parseFloat(AppState.credit) || 0;
-                    for(let coin in AppState.spot) {
-                        AppState.spot[coin] = parseFloat(AppState.spot[coin]) || 0;
-                    }
-                    return true;
+            try { const raw = localStorage.getItem('elite_pro_data_v8');
+                if (raw) { 
+                    AppState = { ...AppState, ...JSON.parse(raw) }; 
+                    AppState.checking = parseFloat(AppState.checking) || 0; AppState.brokerBRL = parseFloat(AppState.brokerBRL) || 0; AppState.brokerUSD = parseFloat(AppState.brokerUSD) || 0; 
+                    AppState.credit = parseFloat(AppState.credit) || 0; 
+                    AppState.creditTotal = parseFloat(AppState.creditTotal) || AppState.credit || 0;
+                    AppState.debitVolume = parseFloat(AppState.debitVolume) || 0;
+                    for(let coin in AppState.spot) { AppState.spot[coin] = parseFloat(AppState.spot[coin]) || 0; } 
+                    return true; 
                 }
-            } catch(e) {}
-            return false;
+            } catch(e) {} return false;
         }
+        function hardResetAccount() { if(confirm("ATENÇÃO: Isso vai apagar todo o seu saldo e zerar a conta para sempre. Tem certeza?")) { localStorage.clear(); window.location.reload(); } }
 
-        function hardResetAccount() {
-            if(confirm("Tem certeza absoluta? Isso vai apagar todo o seu progresso.")) {
-                localStorage.clear();
-                window.location.reload();
+        function openSidebar() { playSound('click'); document.getElementById('sidebar-overlay').style.display = 'block'; setTimeout(() => { document.getElementById('sidebar-overlay').style.opacity = '1'; }, 10); document.getElementById('sidebar').style.left = '0'; }
+        function closeSidebar() { document.getElementById('sidebar-overlay').style.opacity = '0'; document.getElementById('sidebar').style.left = '-300px'; setTimeout(() => { document.getElementById('sidebar-overlay').style.display = 'none'; }, 300); }
+
+        let isPrivate = false;
+        function togglePrivacy() {
+            isPrivate = !isPrivate;
+            const body = document.getElementById('app-body');
+            body.classList.toggle('privacy-mode', isPrivate);
+            const btn = document.getElementById('btn-privacy');
+            if(isPrivate) {
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+            } else {
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
             }
+            playSound('click');
         }
 
-        // === ÁUDIO ===
         let audioCtx = null;
         function initAudio() { if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } if (audioCtx && audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch(e) {} } }
-        document.body.addEventListener('click', initAudio, {once:true});
+        document.body.addEventListener('click', initAudio, {once:true}); document.body.addEventListener('touchstart', initAudio, {once:true});
+        function playSound(action) { if(!audioCtx || audioCtx.state === 'suspended') return; try { const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); if(action === 'click') { osc.type = 'sine'; osc.frequency.value = 600; gain.gain.setValueAtTime(0.15, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.1); } else if(action === 'win') { osc.type = 'sine'; osc.frequency.value = 500; gain.gain.setValueAtTime(0.3, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.3); } else if(action === 'loss') { osc.type = 'sawtooth'; osc.frequency.value = 300; gain.gain.setValueAtTime(0.3, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.3); } else if(action === 'reward') { osc.type = 'sine'; osc.frequency.value = 800; gain.gain.setValueAtTime(0.3, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.4); } } catch(e) {} }
 
-        function playSound(action) {
-            if(!audioCtx || audioCtx.state === 'suspended') return;
-            try {
-                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                if(action === 'click') { osc.type = 'sine'; osc.frequency.value = 600; gain.gain.setValueAtTime(0.02, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.1); }
-                else if(action === 'win') { osc.type = 'sine'; osc.frequency.value = 500; gain.gain.setValueAtTime(0.05, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.3); }
-                else if(action === 'loss') { osc.type = 'sawtooth'; osc.frequency.value = 300; gain.gain.setValueAtTime(0.05, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.3); }
-                else if(action === 'reward') { osc.type = 'sine'; osc.frequency.value = 500; gain.gain.setValueAtTime(0.05, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.4); }
-            } catch(e) {}
-        }
-
-        // === UTILITÁRIOS ===
         const formatBRL = (v) => { if (isNaN(v)) return "R$ 0,00"; return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v); };
         const formatUSD = (v) => { if (isNaN(v)) return "US$ 0,00"; return 'US$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
         function maskCurrency(input) { let v = input.value.replace(/\D/g, ''); if(v==='') {input.value=''; return;} v = (parseInt(v, 10)/100).toFixed(2); input.value = v.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-        function unmaskCurrency(v) { if(!v) return 0; return parseFloat(v.replace(/\./g, '').replace(',', '.')); }
+        function unmaskCurrency(v) { if(!v) return null; return parseFloat(v.replace(/\./g, '').replace(',', '.')); }
+        function showEliteAlert(msg) { document.getElementById('backup-input').style.display = 'none'; safeSetText('custom-alert-msg', msg); document.getElementById('btn-alert-cancel').style.display = 'none'; safeSetText('btn-alert-ok', "ENTENDIDO"); document.getElementById('btn-alert-ok').onclick = () => { playSound('click'); document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('custom-alert-overlay').style.display = 'flex'; }
 
-        // === UI ===
-        function showEliteAlert(msg) {
-            document.getElementById('backup-input').style.display = 'none'; document.getElementById('custom-alert-msg').innerText = msg; document.getElementById('btn-alert-cancel').style.display = 'none'; document.getElementById('btn-alert-ok').innerText = "ENTENDIDO"; document.getElementById('btn-alert-ok').onclick = () => { playSound('click'); document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('custom-alert-overlay').style.display = 'flex';
-        }
-
-        function syncFakeSelect(id) {
-            const sel = document.getElementById(id); const fake = document.getElementById('fake-' + id);
-            if(sel && fake && sel.options.length > 0) { if (sel.selectedIndex < 0) sel.selectedIndex = 0; fake.innerHTML = `${sel.options[sel.selectedIndex].text} <span style="color:var(--accent); font-size:0.75rem;">▼</span>`; }
-        }
-        function openCustomSelect(selectId, title) {
-            playSound('click'); const selectEl = document.getElementById(selectId); const optionsContainer = document.getElementById('custom-select-options');
-            document.getElementById('custom-select-title').innerText = title; optionsContainer.innerHTML = ''; 
-            Array.from(selectEl.children).forEach(child => {
-                if(child.tagName === 'OPTGROUP') {
-                    const label = document.createElement('div'); label.innerHTML = `<small style="color:var(--text-muted); font-weight:700; text-transform:uppercase; margin-top:10px; margin-bottom:5px; display:block;">${child.label}</small>`;
-                    optionsContainer.appendChild(label); Array.from(child.children).forEach(opt => appendCustomOption(opt, selectEl, optionsContainer, selectId));
-                } else { appendCustomOption(child, selectEl, optionsContainer, selectId); }
-            });
-            document.getElementById('custom-select-overlay').style.display = 'flex';
-        }
-        function appendCustomOption(opt, selectEl, container, selectId) {
-            const index = Array.from(selectEl.options).indexOf(opt); const isSelected = opt.value === selectEl.value;
-            const btn = document.createElement('div');
-            btn.innerHTML = `<span>${opt.text}</span> ${isSelected ? '<span style="color:var(--accent); font-size:1.2rem; line-height:0.5;">●</span>' : '<span style="color:var(--text-muted); font-size:1.2rem; line-height:0.5;">○</span>'}`;
-            btn.style.padding = '14px 15px'; btn.style.background = isSelected ? 'rgba(252, 213, 53, 0.05)' : 'var(--bg-main)'; btn.style.border = isSelected ? '1px solid var(--accent)' : '1px solid var(--border-color)'; btn.style.color = isSelected ? 'var(--accent)' : '#fff'; btn.style.borderRadius = '8px'; btn.style.cursor = 'pointer'; btn.style.fontWeight = '600'; btn.style.display = 'flex'; btn.style.justifyContent = 'space-between'; btn.style.alignItems = 'center'; btn.style.fontSize = '0.9rem'; btn.style.marginBottom = '8px';
-            btn.onclick = () => { playSound('click'); selectEl.selectedIndex = index; syncFakeSelect(selectId); document.getElementById('custom-select-overlay').style.display = 'none'; selectEl.dispatchEvent(new Event('change')); };
-            container.appendChild(btn);
-        }
-
-        // === INICIALIZAÇÃO E BOAS VINDAS ===
-        function checkOnboarding() {
-            if (!loadLocalState()) { 
-                document.getElementById('onboarding-overlay').style.display = 'flex';
-            } else {
-                startApp();
+        function registerDebitMovement(amount) {
+            if(amount <= 0) return; AppState.debitVolume += amount; const TARGET = 2000;
+            if(AppState.debitVolume >= TARGET) {
+                const times = Math.floor(AppState.debitVolume / TARGET);
+                const increase = times * (200 + Math.floor(Math.random() * 300)); 
+                AppState.creditTotal += increase; AppState.credit += increase; AppState.debitVolume = AppState.debitVolume % TARGET; 
+                setTimeout(() => { playSound('reward'); showEliteAlert(`📈 ANÁLISE DE CRÉDITO APROVADA!\n\nO forte movimento na sua Conta Débito gerou um aumento automático no limite do Cartão Elite.\n\n+ ${formatBRL(increase)} liberados!\nLimite Total: ${formatBRL(AppState.creditTotal)}`); updateAllBalancesUI(); saveState(); }, 3000); 
             }
         }
 
-        function finishOnboarding() {
-            const f = document.getElementById('ob-fname').value.trim() || 'KELVIN'; const l = document.getElementById('ob-lname').value.trim() || ''; 
-            AppState.user = `${f} ${l}`.trim().toUpperCase();
-            AppState.checking = unmaskCurrency(document.getElementById('ob-checking').value) || 5000; 
-            AppState.brokerBRL = unmaskCurrency(document.getElementById('ob-balance').value) || 0; 
-            AppState.credit = unmaskCurrency(document.getElementById('ob-credit').value) || 9000;
-            AppState.equity = [AppState.checking + AppState.brokerBRL];
-            
-            saveState();
-            document.getElementById('onboarding-overlay').style.display = 'none';
-            startApp();
+        const newsHeadlines = [ { tag: "URGENTE", type: "down", text: "SEC aprova novas medidas rigorosas de regulação para exchanges nos EUA." }, { tag: "BITCOIN", type: "up", text: "Baleia movimenta 15.000 BTC de carteira inativa há 8 anos." }, { tag: "GLOBAL", type: "down", text: "FED sinaliza manutenção da taxa de juros americana para o próximo trimestre." }, { tag: "MERCADO", type: "up", text: "Volume de negociações institucionais no mercado Spot atinge pico histórico." }, { tag: "ETHEREUM", type: "up", text: "Atualização vital na rede Ethereum reduz taxas de gás em 40%." }, { tag: "ALERTA", type: "down", text: "Liquidações em massa de posições compradas passam de US$ 500 Milhões em 1 hora." }, { tag: "SOLANA", type: "up", text: "TVL da rede Solana atinge novo marco no setor de DeFi." }, { tag: "DOGECOIN", type: "neutral", text: "Especulações sobre adoção de DOGE em pagamentos disparam." }, { tag: "MACRO", type: "down", text: "Aversão a risco global puxa investidores para Dólar e enfraquece ativos digitais." } ];
+        function renderNewsTicker() { let html = ''; let shuffled = newsHeadlines.sort(() => 0.5 - Math.random()); shuffled.forEach(n => { html += `<div class="ticker-item ${n.type}"><span class="tag">[${n.tag}]</span> ${n.text}</div>`; }); safeSetHTML('ticker-track', html + html); }
+
+        function checkDailyQuests() { 
+            const todayStr = new Date().toDateString(); let yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1); const yesterdayStr = yesterday.toDateString(); 
+            if(!AppState.quests || AppState.quests.date !== todayStr) { 
+                let newStreak = 1; if(AppState.quests && AppState.quests.date === yesterdayStr) { newStreak = (AppState.quests.streak || 0) + 1; } 
+                const QUEST_POOL = [ { type: 'trades', target: 5, reward: 800, desc: "Faça 5 operações de Trading" }, { type: 'win', target: 2, reward: 1000, desc: "Feche 2 operações no Lucro" }, { type: 'btc', target: 1, reward: 400, desc: "Opere Bitcoin (BTC/BRL ou BTC/USD)" }, { type: 'eth', target: 1, reward: 400, desc: "Opere Ethereum (ETH/BRL ou ETH/USD)" }, { type: 'sol', target: 1, reward: 500, desc: "Opere Solana (SOL/BRL)" }, { type: 'doge', target: 1, reward: 300, desc: "Opere Dogecoin (DOGE/USD)" }, { type: 'spot_buy', target: 1, reward: 800, desc: "Compre qualquer cripto no mercado Spot" }, { type: 'bank_dep', target: 1, reward: 250, desc: "Deposite saldo da sua Conta para a Corretora" }, { type: 'lev_high', target: 1, reward: 1000, desc: "Abra uma ordem com Alavancagem Máxima (100x)" } ];
+                let shuffled = QUEST_POOL.sort(() => 0.5 - Math.random()); let selected = shuffled.slice(0, 3).map((q, i) => ({ id: i+1, type: q.type, target: q.target, progress: 0, reward: q.reward + (newStreak * 50), done: false, claimed: false, desc: q.desc })); 
+                AppState.quests = { date: todayStr, list: selected, streak: newStreak }; saveState(); 
+            } renderQuests(); 
         }
 
-        function startApp() {
-            document.getElementById('display-card-name').innerText = AppState.user;
-            checkDailyQuests();
-            updateAllBalancesUI();
-            renderReportList();
-            renderTradeHistory();
-            renderSpotWallet();
-            updateDashboard();
+        function progressQuest(type, amount=1) { let updated = false; AppState.quests.list.forEach(q => { if(!q.done && q.type === type) { q.progress += amount; if(q.progress >= q.target) { q.progress = q.target; q.done = true; } updated = true; } }); if(updated) { saveState(); renderQuests(); } }
+        function claimQuest(id) { const q = AppState.quests.list.find(x => x.id === id); if(q && q.done && !q.claimed) { playSound('reward'); q.claimed = true; AppState.checking += q.reward; AppState.reports.unshift({ title:"Recompensa de Missão", subtitle:q.desc, value:q.reward, isUSD:false, time: new Date().toLocaleTimeString() }); saveState(); updateAllBalancesUI(); renderReportList(); renderQuests(); } }
+        function renderQuests() { const streak = AppState.quests ? (AppState.quests.streak || 1) : 1; safeSetText('quest-streak-display', `🔥 ${streak} Dias`); if(!AppState.quests) return; let html = AppState.quests.list.map(q => `<div class="quest-item"><div style="flex:1;"><div class="quest-desc">${q.desc}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;"><span class="quest-reward">+ R$ ${q.reward} no Cofre</span><span style="font-size:0.6rem; color:var(--text-muted);">${q.progress}/${q.target}</span></div><div class="quest-prog" style="width:100%; margin-top:3px;"><div class="quest-bar" style="width:${(q.progress/q.target)*100}%; background:${q.done ? 'var(--green)' : 'var(--accent)'};"></div></div></div><div style="margin-left:15px;">${q.claimed ? '<span style="color:var(--text-muted); font-size:0.7rem; font-weight:bold;">COLETADO</span>' : (q.done ? `<button class="btn-claim" onclick="claimQuest(${q.id})">RESGATAR</button>` : '<span style="color:var(--text-muted); font-size:0.7rem;">Pendente</span>')}</div></div>`).join(''); safeSetHTML('quests-list', html); }
+
+        function checkOnboarding() { if (!loadLocalState()) { document.getElementById('onboarding-overlay').style.display = 'flex'; } else { startApp(); } }
+        
+        function finishOnboarding() { 
+            const f = document.getElementById('ob-fname').value.trim() || 'VISITANTE'; 
+            const l = document.getElementById('ob-lname').value.trim() || ''; 
             
-            fetchGlobalPrices();
-            setInterval(fetchGlobalPrices, 5000);
+            let chk = unmaskCurrency(document.getElementById('ob-checking').value);
+            chk = chk !== null && !isNaN(chk) ? chk : 0; 
             
-            syncFakeSelect('asset-select'); 
-            setTxMode('broker'); 
+            let brl = unmaskCurrency(document.getElementById('ob-balance').value);
+            brl = brl !== null && !isNaN(brl) ? brl : 0; 
+            
+            let cred = unmaskCurrency(document.getElementById('ob-credit').value);
+            cred = cred !== null && !isNaN(cred) ? cred : 0; 
+
+            if (chk > 1000 || brl > 1000 || cred > 1000) {
+                showEliteAlert("O limite máximo inicial permitido é de R$ 1.000,00 por conta/cartão para começar o desafio.");
+                return;
+            }
+
+            AppState.user = `${f} ${l}`.trim().toUpperCase(); 
+            AppState.checking = chk;
+            AppState.brokerBRL = brl;
+            AppState.credit = cred;
+            AppState.creditTotal = cred; 
+            AppState.equity = [AppState.checking + AppState.brokerBRL]; 
+            
+            saveState(); 
+            document.getElementById('onboarding-overlay').style.display = 'none'; 
+            startApp(); 
+        }
+        
+        function startApp() { 
+            try {
+                safeSetText('display-card-name', AppState.user);
+                safeSetText('sidebar-name', AppState.user);
+                safeSetText('sidebar-avatar-initial', AppState.user ? AppState.user.charAt(0) : 'V');
+                
+                renderNewsTicker(); checkDailyQuests(); updateAllBalancesUI(); renderReportList(); renderTradeHistory(); renderSpotWallet(); updateDashboard(); 
+                fetchGlobalPrices(); setInterval(fetchGlobalPrices, 5000); 
+                
+                const sel = document.getElementById('asset-select'); if (sel && sel.selectedIndex < 0) sel.selectedIndex = 0; const text = sel ? sel.options[sel.selectedIndex].text : "Bitcoin (BTC/BRL)";
+                safeSetHTML('fake-asset-btn', `${text} <span style="color:var(--accent); font-size:0.75rem;">▼</span>`);
+                updateAmtDisplay(); 
+            } catch(e) {}
+            setTimeout(() => { changeMarket(); }, 500); 
+        }
+
+        let currentSymbol = 'BTCBRL'; let isUSDMarket = false; let currentPrice = 0; let wsTicker = null; let wsDepth = null; let tvWidget = null; let position = null; let entryPrice = 0;
+
+        function openMarketSheet() { playSound('click'); document.getElementById('market-modal-overlay').style.display = 'flex'; }
+        
+        function selectMarket(symbol, name) { 
+            playSound('click'); document.getElementById('market-modal-overlay').style.display = 'none'; 
+            if (position !== null && currentSymbol !== symbol) { showEliteAlert("Feche a operação atual antes de trocar de ativo."); return; } 
+            currentSymbol = symbol; const sel = document.getElementById('asset-select'); if (sel) sel.value = symbol; 
+            safeSetHTML('fake-asset-btn', `${name} <span style="color:var(--accent); font-size:0.75rem;">▼</span>`); 
+            document.querySelectorAll('.market-btn').forEach(b => b.classList.remove('active')); const mbtn = document.getElementById('mbtn-' + symbol); if (mbtn) mbtn.classList.add('active'); 
             changeMarket(); 
         }
 
-        // === API BINANCE ===
-        async function fetchGlobalPrices() {
-            try {
-                const res = await fetch(`https://api.binance.com/api/v3/ticker/price`);
-                const data = await res.json();
-                data.forEach(item => { if(globalPrices[item.symbol] !== undefined) globalPrices[item.symbol] = parseFloat(item.price); });
-                
-                const rateEl = document.getElementById('live-exchange-rate');
-                if(rateEl) rateEl.innerText = formatBRL(globalPrices['USDTBRL'] || 5.50);
-                
-                renderSpotWallet(); 
-                updateRank();
-            } catch(e) {}
+        function killWebSockets() { if(wsTicker) { wsTicker.onmessage = null; wsTicker.onclose = null; wsTicker.onerror = null; wsTicker.close(); wsTicker = null; } if(wsDepth) { wsDepth.onmessage = null; wsDepth.onclose = null; wsDepth.onerror = null; wsDepth.close(); wsDepth = null; } }
+
+        function renderChart() {
+            const isMobile = window.innerWidth < 768; safeSetHTML('tradingview-widget', '');
+            if (typeof TradingView !== 'undefined') {
+                try { 
+                    tvWidget = new TradingView.widget({
+                        "autosize": true, "symbol": `BINANCE:${currentSymbol}`, "interval": "1", "timezone": "America/Boa_Vista",
+                        "theme": "dark", "style": "1", "locale": "br", "enable_publishing": false, "backgroundColor": "#0B0E11", "gridColor": "#181A20", 
+                        "hide_top_toolbar": true, "hide_legend": true, "save_image": false, "container_id": "tradingview-widget", 
+                        "toolbar_bg": "#1C1C21", "hide_side_toolbar": isMobile, "withdateranges": false, "studies": []
+                    }); 
+                } catch(e) {}
+            } else { setTimeout(renderChart, 1000); }
         }
-
-        // === INTERFACE DE SALDOS E NÍVEIS ===
-        function getSpotNetWorth() { 
-            let spotTotal = 0;
-            for(let coin in AppState.spot) { 
-                const price = parseFloat(globalPrices[coin+'BRL']) || 0;
-                const qty = parseFloat(AppState.spot[coin]) || 0;
-                spotTotal += (qty * price); 
-            }
-            return isNaN(spotTotal) ? 0 : spotTotal; 
-        }
-
-        function getGlobalNetWorth() { 
-            const usdRate = globalPrices['USDTBRL'] || 5.50;
-            return AppState.checking + AppState.brokerBRL + (AppState.brokerUSD * usdRate) + getSpotNetWorth(); 
-        }
-
-        function updateRank() {
-            const netWorth = getGlobalNetWorth(); 
-            let rankName = 'Iniciante'; let badgeColor = '#848E9C'; let cardClass = 'virtual-card'; let rankText = 'Standard';
-            if (netWorth >= 100000) { rankName = 'Elite'; badgeColor = '#d4af37'; cardClass = 'virtual-card elite'; rankText = 'Black Premium'; } 
-            else if (netWorth >= 20000) { rankName = 'Pleno'; badgeColor = '#0ECB81'; cardClass = 'virtual-card pleno'; rankText = 'Gold'; }
-            
-            document.getElementById('header-rank').innerText = rankName; 
-            document.getElementById('header-rank').style.color = badgeColor; 
-            document.getElementById('my-virtual-card').className = cardClass; 
-            document.getElementById('card-rank-text').innerText = rankText;
-        }
-
-        function updateAllBalancesUI() {
-            updateRank();
-            document.getElementById('disp-checking-main').innerText = formatBRL(AppState.checking);
-            document.getElementById('disp-broker-brl-main').innerText = formatBRL(AppState.brokerBRL);
-            document.getElementById('disp-broker-usd-main').innerText = formatUSD(AppState.brokerUSD);
-            
-            document.getElementById('disp-broker-brl-top').innerText = formatBRL(AppState.brokerBRL);
-            document.getElementById('disp-broker-usd-top').innerText = formatUSD(AppState.brokerUSD);
-        }
-
-        function switchTab(tabId) {
-            playSound('click');
-            document.querySelectorAll('.tab').forEach(t => t.className = 'tab'); 
-            document.querySelectorAll('.view-section').forEach(v => v.className = 'view-section');
-            document.getElementById(`tab-${tabId}`).className = 'tab active'; 
-            document.getElementById(`view-${tabId}`).className = 'view-section active';
-            if(tabId === 'finance') setTxMode('broker'); 
-            if(tabId === 'history') drawEquityChart(); 
-        }
-
-        // === SISTEMA DE CÂMBIO E BANCÁRIO (ESTÁVEL) ===
-        function setTxMode(mode) {
-            document.querySelectorAll('.tx-tab').forEach(t=>t.className='tx-tab'); 
-            document.getElementById('tab-tx-'+mode).className = 'tx-tab active'; 
-            const actionSel = document.getElementById('tx-action');
-            
-            if (mode === 'broker') { actionSel.innerHTML = `<option value="to_broker">Enviar p/ Corretora (Operar BRL)</option><option value="from_broker">Resgatar da Corretora (Lucros BRL)</option>`; } 
-            else if (mode === 'exchange') { actionSel.innerHTML = `<option value="exchange_brl_usd">Comprar Dólar (BRL ➔ USD)</option><option value="exchange_usd_brl">Vender Dólar (USD ➔ BRL)</option>`; } 
-            else { actionSel.innerHTML = `<option value="pix_in">Depósito PIX</option><option value="pix_out">Transferência PIX (Sacar)</option><option value="pay_card">Pagar Fatura Cartão</option>`; }
-            
-            actionSel.selectedIndex = 0; 
-            updateTxUI(); 
-            syncFakeSelect('tx-action');
-        }
-
-        function updateTxUI() {
-            const action = document.getElementById('tx-action').value; 
-            const groupMethod = document.getElementById('group-method'); 
-            const methodSel = document.getElementById('tx-method'); 
-            const btn = document.getElementById('btn-process'); 
-            const exchangeBox = document.getElementById('exchange-rate-box'); 
-            const lblAmount = document.getElementById('label-amount'); 
-            const inputAmount = document.getElementById('tx-amount');
-            
-            inputAmount.value = '';
-            exchangeBox.style.display = 'none'; 
-            lblAmount.innerText = 'Valor (R$)'; 
-            inputAmount.placeholder = '0,00';
-            
-            if (action === 'to_broker') { groupMethod.style.display = 'flex'; methodSel.innerHTML = `<option value="checking">Saldo da Conta Corrente</option><option value="credit">Cartão de Crédito</option>`; btn.innerText = "Transferir"; btn.className = "btn-process"; } 
-            else if (action === 'from_broker') { groupMethod.style.display = 'none'; btn.innerText = "Resgatar"; btn.className = "btn-process withdraw-mode"; } 
-            else if (action === 'pix_in') { groupMethod.style.display = 'none'; btn.innerText = "Gerar PIX"; btn.className = "btn-process"; } 
-            else if (action === 'pix_out') { groupMethod.style.display = 'none'; btn.innerText = "Enviar PIX"; btn.className = "btn-process withdraw-mode"; } 
-            else if (action === 'pay_card') { groupMethod.style.display = 'none'; btn.innerText = "Pagar Fatura"; btn.className = "btn-process"; } 
-            else if (action === 'exchange_brl_usd') { groupMethod.style.display = 'none'; btn.innerText = "Executar Câmbio"; btn.className = "btn-process"; exchangeBox.style.display = 'block'; lblAmount.innerText = 'Quantos Reais converter? (R$)'; } 
-            else if (action === 'exchange_usd_brl') { groupMethod.style.display = 'none'; btn.innerText = "Executar Câmbio"; btn.className = "btn-process"; exchangeBox.style.display = 'block'; lblAmount.innerText = 'Quantos Dólares converter? (US$)'; }
-            
-            methodSel.selectedIndex = 0; 
-            updateInstallmentUI(); 
-            syncFakeSelect('tx-method');
-        }
-
-        function updateInstallmentUI() {
-            const action = document.getElementById('tx-action').value; 
-            const method = document.getElementById('tx-method') ? document.getElementById('tx-method').value : ''; 
-            const amt = unmaskCurrency(document.getElementById('tx-amount').value); 
-            const group = document.getElementById('installments-group'); 
-            const select = document.getElementById('tx-installments');
-            
-            if (action === 'to_broker' && method === 'credit') { 
-                group.style.display = 'flex'; select.innerHTML = ''; 
-                if (amt <= 0) { select.innerHTML = '<option>1x S/ Juros</option>'; } 
-                else { select.innerHTML += `<option value="1">1x de ${formatBRL(amt)}</option>`; for(let i=2; i<=12; i++) { let m = amt * Math.pow(1.025, i); select.innerHTML += `<option value="${i}">${i}x de ${formatBRL(m/i)}</option>`; } } 
-            } else { group.style.display = 'none'; }
-            
-            if (select.options.length > 0) select.selectedIndex = 0; 
-            syncFakeSelect('tx-installments');
-        }
-
-        function processTransaction() {
-            playSound('click'); 
-            const action = document.getElementById('tx-action').value; 
-            const method = document.getElementById('tx-method') ? document.getElementById('tx-method').value : ''; 
-            const amount = unmaskCurrency(document.getElementById('tx-amount').value);
-            
-            if (isNaN(amount) || amount <= 0) return showEliteAlert("Por favor, insira um valor numérico válido.");
-            
-            if (action === 'to_broker' && method === 'credit') {
-                let parcelas = parseInt(document.getElementById('tx-installments').value) || 1;
-                let totalCharge = parcelas === 1 ? amount : amount * Math.pow(1.025, parcelas);
-                if (totalCharge > AppState.credit) return showEliteAlert("Limite do Cartão Insuficiente.");
-            }
-            if (action === 'to_broker' && method === 'checking' && amount > AppState.checking) return showEliteAlert("Saldo no Cofre insuficiente.");
-            if (action === 'from_broker' && amount > AppState.brokerBRL) return showEliteAlert("Saldo em Reais na Corretora insuficiente.");
-            if ((action === 'pix_out' || action === 'pay_card') && amount > AppState.checking) return showEliteAlert("Saldo insuficiente.");
-            if (action === 'exchange_brl_usd' && amount > AppState.brokerBRL) return showEliteAlert("Saldo em Reais insuficiente para o câmbio.");
-            if (action === 'exchange_usd_brl' && amount > AppState.brokerUSD) return showEliteAlert("Saldo em Dólares insuficiente.");
-
-            const overlay = document.getElementById('tx-overlay'); 
-            document.getElementById('tx-spinner').style.display = 'block'; 
-            document.getElementById('tx-check').style.display = 'none'; 
-            document.getElementById('tx-msg').innerText = "Processando...";
-            overlay.style.display = 'flex'; 
-
-            setTimeout(() => {
-                let repTitle = ""; let repSub = ""; let repVal = 0; let isUSD = false; 
-                const usdRate = globalPrices['USDTBRL'] || 5.50;
-
-                if (action === 'to_broker') { 
-                    if (method === 'credit') { 
-                        let parcelas = parseInt(document.getElementById('tx-installments').value) || 1;
-                        let totalCharge = parcelas === 1 ? amount : amount * Math.pow(1.025, parcelas);
-                        AppState.credit -= totalCharge; AppState.brokerBRL += amount; 
-                        repTitle = `Depósito via Cartão`; repSub = `Fatura: ${formatBRL(totalCharge)}`; repVal = amount; 
-                    } else { 
-                        AppState.checking -= amount; AppState.brokerBRL += amount; 
-                        repTitle = `Envio p/ Corretora`; repSub = `Origem: Cofre`; repVal = amount; 
-                    } 
-                } 
-                else if (action === 'from_broker') { AppState.brokerBRL -= amount; AppState.checking += amount; repTitle = `Resgate Corretora`; repSub = `Destino: Cofre`; repVal = amount; } 
-                else if (action === 'pix_in') { AppState.checking += amount; repTitle = `PIX Recebido`; repSub = `Destino: Cofre`; repVal = amount; if (amount >= 3000) { AppState.credit += amount * 0.5; setTimeout(() => showEliteAlert(`🎉 Bônus Especial!\n\nSeu limite de crédito aumentou automaticamente em ${formatBRL(amount * 0.5)} por causa deste depósito.`), 1500); } } 
-                else if (action === 'pix_out') { AppState.checking -= amount; repTitle = `PIX Enviado`; repSub = `Conta Externa`; repVal = -amount; } 
-                else if (action === 'pay_card') { AppState.checking -= amount; AppState.credit += amount; repTitle = `Pagt. Fatura`; repSub = `Limite Restaurado`; repVal = -amount; } 
-                else if (action === 'exchange_brl_usd') { AppState.brokerBRL -= amount; const usdGained = amount / usdRate; AppState.brokerUSD += usdGained; repTitle = `Câmbio BRL ➔ USD`; repSub = `Cotação: ${formatBRL(usdRate)}`; repVal = usdGained; isUSD = true; } 
-                else if (action === 'exchange_usd_brl') { AppState.brokerUSD -= amount; const brlGained = amount * usdRate; AppState.brokerBRL += brlGained; repTitle = `Câmbio USD ➔ BRL`; repSub = `Cotação: ${formatBRL(usdRate)}`; repVal = brlGained; }
-                
-                playSound('win');
-                AppState.equity.push(getGlobalNetWorth()); 
-                
-                if(repTitle) {
-                    AppState.reports.unshift({ title:repTitle, subtitle:repSub, value:repVal, isUSD, time: new Date().toLocaleTimeString() });
-                    if(AppState.reports.length > 50) AppState.reports.pop();
-                }
-                
-                saveState(); updateAllBalancesUI(); renderReportList();
-                document.getElementById('tx-amount').value = ''; updateInstallmentUI(); 
-
-                document.getElementById('tx-spinner').style.display = 'none'; 
-                document.getElementById('tx-check').style.display = 'block'; 
-                document.getElementById('tx-msg').innerText = "Sucesso!"; 
-                setTimeout(() => { overlay.style.display = 'none'; }, 1000);
-            }, 1000);
-        }
-
-        // === RELATÓRIOS E MISSÕES ===
-        function renderReportList() {
-            const list = document.getElementById('report-list');
-            if(!list || !AppState.reports) return;
-            list.innerHTML = AppState.reports.map(i => `<li class="report-item"><div class="report-info"><div>${i.title}</div><span>${i.subtitle} | ${i.time}</span></div><div class="${i.value >= 0 ? 'text-green' : ''}" style="${i.value < 0 ? 'color: var(--red);' : ''}">${i.value >= 0 ? '+' : '-'}${i.isUSD ? formatUSD(Math.abs(i.value)) : formatBRL(Math.abs(i.value))}</div></li>`).join(''); 
-        }
-
-        function checkDailyQuests() {
-            const today = new Date().toDateString();
-            if(!AppState.quests || AppState.quests.date !== today) {
-                AppState.quests = {
-                    date: today,
-                    list: [
-                        { id: 1, type: 'trades', target: 3, progress: 0, reward: 500, done: false, claimed: false, desc: "Faça 3 operações hoje" },
-                        { id: 2, type: 'win', target: 1, progress: 0, reward: 800, done: false, claimed: false, desc: "Feche 1 operação no lucro" },
-                        { id: 3, type: 'doge', target: 1, progress: 0, reward: 300, done: false, claimed: false, desc: "Opere DOGE (Meme Coin)" }
-                    ]
-                };
-                saveState();
-            }
-            renderQuests();
-        }
-
-        function progressQuest(type, amount=1) {
-            let updated = false;
-            AppState.quests.list.forEach(q => {
-                if(!q.done && q.type === type) { q.progress += amount; if(q.progress >= q.target) { q.progress = q.target; q.done = true; } updated = true; }
-            });
-            if(updated) { saveState(); renderQuests(); }
-        }
-
-        function claimQuest(id) {
-            const q = AppState.quests.list.find(x => x.id === id);
-            if(q && q.done && !q.claimed) {
-                playSound('reward'); q.claimed = true; AppState.checking += q.reward; 
-                AppState.reports.unshift({ title:"Recompensa de Missão", subtitle:q.desc, value:q.reward, isUSD:false, time: new Date().toLocaleTimeString() });
-                saveState(); updateAllBalancesUI(); renderReportList(); renderQuests();
-            }
-        }
-
-        function renderQuests() {
-            const c = document.getElementById('quests-list'); if(!c || !AppState.quests) return;
-            c.innerHTML = AppState.quests.list.map(q => `<div class="quest-item"><div style="flex:1;"><div class="quest-desc">${q.desc}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;"><span class="quest-reward">+ R$ ${q.reward} no Cofre</span><span style="font-size:0.6rem; color:var(--text-muted);">${q.progress}/${q.target}</span></div><div class="quest-prog" style="width:100%; margin-top:3px;"><div class="quest-bar" style="width:${(q.progress/q.target)*100}%; background:${q.done ? 'var(--green)' : 'var(--accent)'};"></div></div></div><div style="margin-left:15px;">${q.claimed ? '<span style="color:var(--text-muted); font-size:0.7rem; font-weight:bold;">COLETADO</span>' : (q.done ? `<button class="btn-claim" onclick="claimQuest(${q.id})">RESGATAR</button>` : '<span style="color:var(--text-muted); font-size:0.7rem;">Pendente</span>')}</div></div>`).join('');
-        }
-
-        function updateDashboard() {
-            const total = AppState.stats.wins + AppState.stats.losses; 
-            const winrate = total === 0 ? 0 : Math.round((AppState.stats.wins / total) * 100);
-            const elWinrate = document.getElementById('stat-winrate'); if(elWinrate) { elWinrate.innerText = `${winrate}%`; elWinrate.style.color = winrate >= 50 ? 'var(--green)' : (total === 0 ? 'var(--accent)' : 'var(--red)'); }
-            const elWl = document.getElementById('stat-wl'); if (elWl) elWl.innerText = `${total}`;
-            if (document.getElementById('view-history').className.includes('active')) { drawEquityChart(); }
-        }
-
-        function drawEquityChart() {
-            const canvas = document.getElementById('equity-chart'); if(!canvas || !AppState.equity || AppState.equity.length < 1) return;
-            canvas.width = canvas.parentElement.clientWidth - 30; canvas.height = 160; const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height); 
-            const max = Math.max(...AppState.equity) * 1.05; const min = Math.min(...AppState.equity) * 0.95; const range = max - min || 1; const stepX = AppState.equity.length > 1 ? canvas.width / (AppState.equity.length - 1) : canvas.width;
-            ctx.beginPath(); ctx.strokeStyle = '#FCD535'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-            AppState.equity.forEach((val, i) => { const x = i * stepX; const y = canvas.height - ((val - min) / range) * canvas.height; if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-            ctx.stroke(); ctx.lineTo(canvas.width, canvas.height); ctx.lineTo(0, canvas.height); ctx.fillStyle = 'rgba(252, 213, 53, 0.1)'; ctx.fill();
-        }
-
-        // === SPOT WALLET ===
-        function renderSpotWallet() {
-            const el = document.getElementById('spot-total-value');
-            if (el) el.innerText = formatBRL(getSpotNetWorth());
-            
-            const list = document.getElementById('spot-list');
-            if (!list) return;
-
-            let html = '';
-            for(let coin in AppState.spot) {
-                const price = globalPrices[coin+'BRL'] || 0;
-                const val = AppState.spot[coin] * price;
-                html += `
-                    <div class="spot-asset">
-                        <div class="spot-info"><span class="spot-name">${coin}</span><span class="spot-val">${formatBRL(price)}</span></div>
-                        <div style="text-align:right;"><div class="spot-qty">${parseFloat(AppState.spot[coin]).toFixed(4)} ${coin}</div><div class="spot-val">${formatBRL(val)}</div></div>
-                        <div style="display:flex; gap:5px; margin-left:10px;">
-                            <button class="btn-spot" style="background:var(--green);" onclick="openSpotModal('${coin}', 'BUY')">C</button>
-                            <button class="btn-spot" style="background:var(--red);" onclick="openSpotModal('${coin}', 'SELL')">V</button>
-                        </div>
-                    </div>`;
-            }
-            list.innerHTML = html;
-        }
-
-        let spotAction = {coin:'', type:''};
-        function openSpotModal(coin, type) {
-            playSound('click'); spotAction = {coin, type};
-            document.getElementById('spot-modal-title').innerText = `${type==='BUY'?'Comprar':'Vender'} ${coin} (Spot)`;
-            document.getElementById('spot-modal-label').innerText = type==='BUY' ? `Usar Reais do Cofre (R$)` : `Vender ${coin} e receber Reais`;
-            document.getElementById('spot-amount').value = '';
-            document.getElementById('btn-spot-confirm').style.background = type==='BUY' ? 'var(--green)' : 'var(--red)';
-            document.getElementById('spot-modal-overlay').style.display = 'flex';
-        }
-
-        function confirmSpotTrade() {
-            const amt = unmaskCurrency(document.getElementById('spot-amount').value); if(amt <= 0) return;
-            const price = globalPrices[spotAction.coin+'BRL']; if(!price) return showEliteAlert("Aguarde a cotação atualizar conectando à Binance.");
-
-            if(spotAction.type === 'BUY') {
-                if(amt > AppState.checking) return showEliteAlert("Saldo no Cofre insuficiente.");
-                AppState.checking -= amt; AppState.spot[spotAction.coin] += (amt / price);
-                AppState.reports.unshift({ title:`Compra Spot`, subtitle:`${spotAction.coin}`, value:-amt, isUSD:false, time: new Date().toLocaleTimeString() }); playSound('buy');
-            } else {
-                const coinToSell = amt / price;
-                if(coinToSell > AppState.spot[spotAction.coin]) return showEliteAlert(`Você não tem ${spotAction.coin} suficiente.`);
-                AppState.spot[spotAction.coin] -= coinToSell; AppState.checking += amt;
-                AppState.reports.unshift({ title:`Venda Spot`, subtitle:`${spotAction.coin}`, value:amt, isUSD:false, time: new Date().toLocaleTimeString() }); playSound('sell');
-            }
-            document.getElementById('spot-modal-overlay').style.display = 'none';
-            saveState(); updateAllBalancesUI(); renderSpotWallet(); renderReportList();
-        }
-
-        // === MOTOR DE TRADING ===
-        let currentSymbol = 'BTCBRL'; let isUSDMarket = false; let currentPrice = 0; let wsTicker = null; let wsDepth = null; let tvWidget = null; let position = null; let entryPrice = 0;
 
         function changeMarket() {
-            if (position !== null) { showEliteAlert("Feche a operação atual primeiro."); syncFakeSelect('asset-select'); return; }
-            const sel = document.getElementById('asset-select'); if (sel.selectedIndex < 0) sel.selectedIndex = 0; currentSymbol = sel.value; if(!currentSymbol) currentSymbol = 'BTCBRL';
-            isUSDMarket = currentSymbol.endsWith('USDT'); document.getElementById('live-price').innerText = isUSDMarket ? 'US$ 0,00' : 'R$ 0,00';
-            const isMobile = window.innerWidth < 768; document.getElementById('tradingview-widget').innerHTML = '';
-            
-            tvWidget = new TradingView.widget({"autosize": true, "symbol": `BINANCE:${currentSymbol}`, "interval": "1", "theme": "dark", "style": "1", "locale": "br", "enable_publishing": false, "backgroundColor": "#181A20", "gridColor": "#2B3139", "hide_top_toolbar": false, "hide_legend": false, "save_image": false, "container_id": "tradingview-widget", "toolbar_bg": "#1C1C21", "hide_side_toolbar": isMobile, "withdateranges": !isMobile, "studies": ["MASimple@tv-basicstudies"]});
+            isUSDMarket = currentSymbol.endsWith('USDT'); safeSetText('live-price', isUSDMarket ? 'US$ 0,00' : 'R$ 0,00');
+            currentPrice = 0;
+            updateAmtDisplay();
+            renderChart(); connectWS();
+        }
 
-            if(wsTicker) wsTicker.close(); if(wsDepth) wsDepth.close();
-            
-            function connectWS() {
-                wsTicker = new WebSocket(`wss://stream.binance.com:9443/ws/${currentSymbol.toLowerCase()}@ticker`);
-                wsTicker.onmessage = (e) => { processNewPrice(parseFloat(JSON.parse(e.data).c)); };
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { const view = document.getElementById('view-trade'); if (view && view.classList.contains('active')) changeMarket(); } });
+
+        function connectWS() { 
+            killWebSockets(); 
+            try { 
+                wsTicker = new WebSocket(`wss://stream.binance.com:9443/ws/${currentSymbol.toLowerCase()}@ticker`); 
+                wsTicker.onmessage = (e) => { processNewPrice(parseFloat(JSON.parse(e.data).c)); }; 
+                wsTicker.onerror = () => { if(wsTicker) wsTicker.close(); };
                 wsTicker.onclose = () => setTimeout(connectWS, 2000); 
-                
-                wsDepth = new WebSocket(`wss://stream.binance.com:9443/ws/${currentSymbol.toLowerCase()}@depth5@100ms`);
-                wsDepth.onmessage = (e) => { const data = JSON.parse(e.data); renderOrderBook(data.bids, data.asks); };
+            } catch(e) { setTimeout(connectWS, 2000); } 
+        }
+
+        async function fetchGlobalPrices() { try { const res = await fetch(`https://api.binance.com/api/v3/ticker/price`); const data = await res.json(); data.forEach(item => { if(globalPrices[item.symbol] !== undefined) globalPrices[item.symbol] = parseFloat(item.price); }); safeSetText('bank-live-rate', formatBRL(globalPrices['USDTBRL'] || 5.50)); renderSpotWallet(); updateRank(); } catch(e) {} }
+
+        function processNewPrice(newPrice) { if (newPrice !== currentPrice) { const isUp = newPrice >= currentPrice; currentPrice = newPrice; const pBox = document.getElementById('live-price'); if(pBox) { pBox.innerText = isUSDMarket ? formatUSD(currentPrice) : formatBRL(currentPrice); pBox.style.color = isUp ? "var(--green)" : "var(--red)"; } updatePnL(); } }
+        
+        // === LÓGICA DE APERTAR E SEGURAR (HOLD TO INCREMENT) ===
+        let holdInterval = null;
+        let holdTimeout = null;
+
+        function startAdjust(type, change) {
+            playSound('click');
+            adjustValue(type, change); // Dispara 1x imediato no clique
+            
+            // Depois de 400ms segurando, ele começa a incrementar super rápido
+            holdTimeout = setTimeout(() => {
+                holdInterval = setInterval(() => {
+                    adjustValue(type, change);
+                }, 80); // Velocidade do incremento contínuo (80ms)
+            }, 400); 
+        }
+
+        function stopAdjust() {
+            clearTimeout(holdTimeout);
+            clearInterval(holdInterval);
+        }
+
+        function adjustValue(type, change) {
+            if (type === 'lev') {
+                tradeLeverage += change;
+                if(tradeLeverage < 1) tradeLeverage = 1;
+                if(tradeLeverage > 100) tradeLeverage = 100;
+                safeSetText('display-lev', tradeLeverage + 'x');
+            } else if (type === 'amt') {
+                tradeAmount += change;
+                if(tradeAmount < 10) tradeAmount = 10;
+                updateAmtDisplay();
             }
-            connectWS();
         }
 
-        let lastObRender = 0;
-        function renderOrderBook(bids, asks) {
-            const now = Date.now(); if(now - lastObRender < 300) return; lastObRender = now; 
-            let bHtml = ''; if(bids) { bids.slice(0,5).forEach(b => { bHtml += `<div class="ob-row"><span class="ob-price-green">${parseFloat(b[0]).toFixed(2)}</span><span class="ob-qty">${parseFloat(b[1]).toFixed(4)}</span></div>`; }); document.getElementById('ob-bids-list').innerHTML = bHtml; }
-            let aHtml = ''; if(asks) { asks.slice(0,5).forEach(a => { aHtml += `<div class="ob-row"><span class="ob-price-red">${parseFloat(a[0]).toFixed(2)}</span><span class="ob-qty">${parseFloat(a[1]).toFixed(4)}</span></div>`; }); document.getElementById('ob-asks-list').innerHTML = aHtml; }
+        function updateAmtDisplay() {
+            safeSetText('display-amt', isUSDMarket ? formatUSD(tradeAmount) : formatBRL(tradeAmount));
         }
-
-        function processNewPrice(newPrice) {
-            if (newPrice !== currentPrice) {
-                const isUp = newPrice >= currentPrice; currentPrice = newPrice;
-                const pBox = document.getElementById('live-price'); pBox.innerText = isUSDMarket ? formatUSD(currentPrice) : formatBRL(currentPrice); pBox.style.color = isUp ? "var(--green)" : "var(--red)"; updatePnL(); 
-            }
-        }
-
-        function updateLevDisplay() { document.getElementById('lev-display').innerText = document.getElementById('leverage-slider').value + 'x'; }
 
         function openTrade(type) {
             if (position !== null) return;
-            if (isUSDMarket && AppState.brokerUSD <= 0) { return showEliteAlert("Sem saldo em Dólar na Corretora."); }
-            if (!isUSDMarket && AppState.brokerBRL <= 0) { return showEliteAlert("Sem saldo em Reais na Corretora."); }
-            playSound(type === 'BUY' ? 'buy' : 'sell'); position = type; entryPrice = currentPrice; const size = document.getElementById('leverage-slider').value || 10;
-            document.getElementById('order-form').style.display = 'none'; document.getElementById('active-trade-panel').style.display = 'block'; document.getElementById('trade-status-text').innerText = `${type === 'BUY' ? 'COMPRADO EM' : 'VENDIDO EM'} ${currentSymbol}`; document.getElementById('trade-entry').innerText = isUSDMarket ? formatUSD(entryPrice) : formatBRL(entryPrice); document.getElementById('trade-lev').innerText = size + 'x';
-            progressQuest('trades', 1); if(currentSymbol.includes('DOGE')) progressQuest('doge', 1);
+            if (currentPrice === 0) { return showEliteAlert("Aguarde a conexão com o servidor de preços."); }
+            
+            const available = isUSDMarket ? AppState.brokerUSD : AppState.brokerBRL;
+            if (tradeAmount > available) {
+                return showEliteAlert(`Saldo insuficiente.\nVocê possui: ${isUSDMarket ? formatUSD(available) : formatBRL(available)}\nTentou investir: ${isUSDMarket ? formatUSD(tradeAmount) : formatBRL(tradeAmount)}`);
+            }
+            
+            playSound(type === 'BUY' ? 'buy' : 'sell'); position = type; entryPrice = currentPrice; 
+
+            // SUBSTITUI O FORMULÁRIO PELO PAINEL ATIVO
+            document.getElementById('order-form-inputs').style.display = 'none'; 
+            document.getElementById('active-trade-panel').style.display = 'block'; 
+
+            safeSetText('trade-status-text', `${type === 'BUY' ? 'COMPRADO EM' : 'VENDIDO EM'} ${currentSymbol}`); safeSetText('trade-entry', isUSDMarket ? formatUSD(entryPrice) : formatBRL(entryPrice)); safeSetText('trade-lev', tradeLeverage + 'x');
+            
+            progressQuest('trades', 1); if(currentSymbol.includes('BTC')) progressQuest('btc', 1); if(currentSymbol.includes('ETH')) progressQuest('eth', 1); if(currentSymbol.includes('SOL')) progressQuest('sol', 1); if(currentSymbol.includes('DOGE')) progressQuest('doge', 1); if(tradeLeverage === 100) progressQuest('lev_high', 1);
         }
 
         function updatePnL() {
             if (position === null) return;
-            const size = parseFloat(document.getElementById('leverage-slider').value) || 10;
-            let points = position === 'BUY' ? (currentPrice - entryPrice) : (entryPrice - currentPrice); const pnl = points * size;
-            const pnlEl = document.getElementById('floating-pnl'); pnlEl.innerText = isUSDMarket ? formatUSD(pnl) : formatBRL(pnl); document.getElementById('active-trade-panel').className = pnl >= 0 ? 'active-trade' : 'active-trade red';
+            const margin = tradeAmount;
+            const priceDiff = position === 'BUY' ? (currentPrice - entryPrice) : (entryPrice - currentPrice);
+            const percentChange = entryPrice > 0 ? (priceDiff / entryPrice) : 0;
+            const pnl = margin * tradeLeverage * percentChange * 1.5;
             
-            const tpVal = parseFloat(document.getElementById('tp-val').value); const slVal = parseFloat(document.getElementById('sl-val').value);
-            if (position === 'BUY') { if (tpVal > 0 && currentPrice >= tpVal) { closeTrade(false, true, "Take Profit Atingido!"); return; } if (slVal > 0 && currentPrice <= slVal) { closeTrade(false, true, "Stop Loss Atingido!"); return; } } 
-            else if (position === 'SELL') { if (tpVal > 0 && currentPrice <= tpVal) { closeTrade(false, true, "Take Profit Atingido!"); return; } if (slVal > 0 && currentPrice >= slVal) { closeTrade(false, true, "Stop Loss Atingido!"); return; } }
+            safeSetText('floating-pnl', isUSDMarket ? formatUSD(pnl) : formatBRL(pnl)); const panel = document.getElementById('active-trade-panel'); if(panel) panel.className = pnl >= 0 ? 'active-trade' : 'active-trade red';
             
-            const currentBrokerBal = isUSDMarket ? AppState.brokerUSD : AppState.brokerBRL;
-            if(pnl < 0 && Math.abs(pnl) >= currentBrokerBal) { closeTrade(true, false); showEliteAlert(`LIQUIDAÇÃO FORÇADA!\n\nVocê perdeu o saldo exposto.`); }
+            if(pnl < 0 && Math.abs(pnl) >= margin) { closeTrade(true, false); showEliteAlert(`LIQUIDAÇÃO FORÇADA!\n\nVocê perdeu o investimento exposto na operação.`); }
         }
 
         function closeTrade(isLiquidated = false, isAuto = false, autoMsg = "") {
             if (position === null) return;
-            const size = parseFloat(document.getElementById('leverage-slider').value) || 10;
-            let pnl = (position === 'BUY' ? (currentPrice - entryPrice) : (entryPrice - currentPrice)) * size;
-            const currentBrokerBal = isUSDMarket ? AppState.brokerUSD : AppState.brokerBRL;
-            if(isLiquidated) pnl = -currentBrokerBal;
+            const margin = tradeAmount;
+            const priceDiff = position === 'BUY' ? (currentPrice - entryPrice) : (entryPrice - currentPrice);
+            const percentChange = entryPrice > 0 ? (priceDiff / entryPrice) : 0;
+            let pnl = margin * tradeLeverage * percentChange * 1.5;
             
+            if(isLiquidated) pnl = -margin;
             if (pnl > 0) { playSound('win'); AppState.stats.wins++; progressQuest('win', 1); } else { if(!isLiquidated) playSound('loss'); AppState.stats.losses++; }
             if(isUSDMarket) { AppState.brokerUSD += pnl; } else { AppState.brokerBRL += pnl; }
             
-            AppState.equity.push(getGlobalNetWorth());
-            AppState.trades.unshift({ symbol:currentSymbol, type:position, entry:entryPrice, exit:currentPrice, pnl, isUSD:isUSDMarket, time: new Date().toLocaleTimeString() });
-            if(AppState.trades.length > 50) AppState.trades.pop();
-            
+            AppState.equity.push(getGlobalNetWorth()); AppState.trades.unshift({ symbol:currentSymbol, type:position, entry:entryPrice, exit:currentPrice, pnl, isUSD:isUSDMarket, time: new Date().toLocaleTimeString() }); if(AppState.trades.length > 50) AppState.trades.pop();
             saveState(); updateDashboard(); updateAllBalancesUI(); renderTradeHistory();
-
+            
             position = null; entryPrice = 0; 
-            document.getElementById('order-form').style.display = 'flex'; document.getElementById('active-trade-panel').style.display = 'none'; document.getElementById('live-price').style.color = "var(--green)";
+            
+            // TRAZ O FORMULÁRIO DE VOLTA
+            document.getElementById('active-trade-panel').style.display = 'none'; 
+            document.getElementById('order-form-inputs').style.display = 'block'; 
+
+            const liveBox = document.getElementById('live-price'); if(liveBox) liveBox.style.color = "var(--green)";
             if(isAuto) { showEliteAlert(autoMsg + `\nPnL: ${isUSDMarket ? formatUSD(pnl) : formatBRL(pnl)}`); }
         }
 
-        function renderTradeHistory() {
-            const list = document.getElementById('trade-history-list'); if (!list || !AppState.trades) return;
-            if(AppState.trades.length === 0) { list.innerHTML = `<li style="text-align:center; padding: 20px; font-size:0.8rem; color:var(--text-muted);">Nenhum trade.</li>`; return; }
-            list.innerHTML = AppState.trades.map(item => `<li class="report-item"><div class="report-info"><div style="color: ${item.type === 'BUY' ? 'var(--green)' : 'var(--red)'}; font-weight: bold;">${item.type === 'BUY' ? 'COMPRA' : 'VENDA'} ${item.symbol}</div><span>In: ${item.isUSD ? formatUSD(item.entry) : formatBRL(item.entry)} | Out: ${item.isUSD ? formatUSD(item.exit) : formatBRL(item.exit)}</span><span>${item.time}</span></div><div class="${item.pnl >= 0 ? 'text-green' : ''}" style="${item.pnl < 0 ? 'color: var(--red);' : ''}; font-weight:bold; font-size:1rem;">${item.pnl >= 0 ? '+' : ''}${item.isUSD ? formatUSD(item.pnl) : formatBRL(item.pnl)}</div></li>`).join('');
+        function getSpotNetWorth() { let spotTotal = 0; for(let coin in AppState.spot) { spotTotal += (AppState.spot[coin] * (globalPrices[coin+'BRL'] || 0)); } return isNaN(spotTotal) ? 0 : spotTotal; }
+        function getGlobalNetWorth() { const usdRate = globalPrices['USDTBRL'] || 5.50; return AppState.checking + AppState.brokerBRL + (AppState.brokerUSD * usdRate) + getSpotNetWorth(); }
+        function updateRank() { const netWorth = getGlobalNetWorth(); let rankName = 'Iniciante'; let badgeColor = '#848E9C'; let rankText = 'Standard'; if (netWorth >= 100000) { rankName = 'Elite'; badgeColor = '#d4af37'; rankText = 'Black Premium'; } else if (netWorth >= 20000) { rankName = 'Pleno'; badgeColor = '#0ECB81'; rankText = 'Gold'; } safeSetText('header-rank', rankName); const hr = document.getElementById('header-rank'); if(hr) hr.style.color = badgeColor; safeSetText('sidebar-rank', rankName); const sr = document.getElementById('sidebar-rank'); if(sr) sr.style.color = badgeColor; safeSetText('card-rank-text', rankText); }
+        function updateAllBalancesUI() { updateRank(); safeSetText('disp-checking-main', formatBRL(AppState.checking)); safeSetText('disp-broker-brl-main', formatBRL(AppState.brokerBRL)); safeSetText('disp-broker-usd-main', formatUSD(AppState.brokerUSD)); if(!AppState.creditTotal) AppState.creditTotal = AppState.credit > 0 ? AppState.credit : 0; let fatura = AppState.creditTotal - AppState.credit; safeSetText('disp-credit-main', formatBRL(AppState.credit)); const elFatMini = document.getElementById('disp-fatura-mini'); if(elFatMini) { safeSetText('disp-fatura-mini', fatura > 0 ? `Fat: ${formatBRL(fatura)}` : `Fat: Zerada`); elFatMini.style.color = fatura > 0 ? 'var(--red)' : 'var(--text-muted)'; } }
+        
+        function switchTab(tabId) { playSound('click'); closeSidebar(); document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active')); const linkId = 'link-' + tabId; if(document.getElementById(linkId)) document.getElementById(linkId).classList.add('active'); document.querySelectorAll('.view-section').forEach(v => v.className = 'view-section'); const viewId = document.getElementById(`view-${tabId}`); if(viewId) viewId.className = 'view-section active'; if(tabId === 'history') drawEquityChart(); if(tabId === 'spot') drawSpotDoughnut(); }
+
+        let bankOpts = { deposit: 'deb', withdraw: 'deb', exchange: 'buy' };
+        function openBankMenu(menu) { playSound('click'); document.querySelectorAll('.action-btn-wrapper').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tx-form-box').forEach(f => f.classList.remove('active')); document.querySelectorAll('input').forEach(i => i.value = ''); const btnEl = document.getElementById('btn-menu-'+menu); if(btnEl) btnEl.classList.add('active'); const formEl = document.getElementById('form-'+menu); if(formEl) formEl.classList.add('active'); if(menu === 'card') { if(!AppState.creditTotal) AppState.creditTotal = AppState.credit > 0 ? AppState.credit : 0; let fatura = AppState.creditTotal - AppState.credit; safeSetText('fatura-pendente-val', formatBRL(fatura)); } }
+        function setBankOpt(menu, opt) { playSound('click'); bankOpts[menu] = opt; const prefix = menu.substring(0,3); const ids = ['deb', 'cred', 'buy', 'sell']; ids.forEach(id => { const el = document.getElementById(`tog-${prefix}-${id}`); if(el) el.classList.remove('active'); }); const target = document.getElementById(`tog-${prefix}-${opt}`); if(target) target.classList.add('active'); if(menu === 'exchange') { safeSetText('lbl-exchange', opt === 'buy' ? 'Reais a converter (R$)' : 'Dólares a converter (US$)'); } }
+        
+        function execBankTx(menu) {
+            playSound('click');
+            const valInput = document.getElementById('val-'+menu); let amount = valInput ? unmaskCurrency(valInput.value) : 0; const opt = bankOpts[menu];
+            if(isNaN(amount) || amount <= 0) return showEliteAlert("Insira um valor numérico válido.");
+            let repTitle = ""; let repSub = ""; let repVal = 0; let isUSD = false; const usdRate = globalPrices['USDTBRL'] || 5.50;
+
+            if (menu === 'deposit') { if (opt === 'deb') { if (amount > AppState.checking) return showEliteAlert("Saldo de Conta (Débito) insuficiente."); repTitle = "Depósito (Débito)"; repSub = "Para Corretora"; repVal = amount; } else { if (amount > AppState.credit) return showEliteAlert("Limite de Crédito insuficiente."); repTitle = "Depósito (Crédito)"; repSub = "Para Corretora"; repVal = amount; } } 
+            else if (menu === 'withdraw') { if (amount > AppState.brokerBRL) return showEliteAlert("Saldo na Corretora BRL insuficiente."); repTitle = "Resgate p/ Conta"; repSub = "Da Corretora"; repVal = amount; } 
+            else if (menu === 'exchange') { 
+                if (opt === 'buy') { 
+                    if (amount > AppState.brokerBRL) return showEliteAlert("Saldo de Reais (BRL) na Corretora insuficiente para comprar Dólar."); 
+                    repTitle = "Câmbio BRL ➔ USD"; repSub = `Cotação: ${formatBRL(usdRate)}`; repVal = (amount / usdRate); isUSD = true; 
+                } else { 
+                    if (amount > AppState.brokerUSD) return showEliteAlert("Saldo em Dólar na Corretora insuficiente."); 
+                    repTitle = "Câmbio USD ➔ BRL"; repSub = `Cotação: ${formatBRL(usdRate)}`; repVal = (amount * usdRate); 
+                } 
+            } 
+            else if (menu === 'card') {
+                if(!AppState.creditTotal) AppState.creditTotal = AppState.credit > 0 ? AppState.credit : 0;
+                let fatura = AppState.creditTotal - AppState.credit;
+                if (fatura <= 0) return showEliteAlert("Sua fatura já está zerada.");
+                if (amount > fatura) { amount = fatura; showEliteAlert("O valor digitado era maior que a fatura. Ajustado para o total pendente: " + formatBRL(fatura)); return; }
+                if (amount > AppState.checking) return showEliteAlert("Saldo na Conta (Débito) insuficiente para pagar este valor.");
+                repTitle = "Pagamento Fatura"; repSub = "Cartão Elite"; repVal = -amount;
+            }
+
+            const overlay = document.getElementById('tx-overlay'); document.getElementById('tx-spinner').style.display = 'block'; document.getElementById('tx-check').style.display = 'none'; 
+            safeSetText('tx-msg', "Iniciando Conexão..."); safeSetText('tx-submsg', "Estabelecendo canal seguro criptografado (SSL 256-bit)"); overlay.style.display = 'flex'; 
+            setTimeout(() => { safeSetText('tx-msg', "Autenticando..."); safeSetText('tx-submsg', "Verificando chaves de segurança e saldo de conta"); }, 2500);
+            setTimeout(() => { safeSetText('tx-msg', "Processando Transação..."); safeSetText('tx-submsg', "Comunicando com o Provedor de Liquidez Interbancário"); }, 5000);
+            setTimeout(() => { safeSetText('tx-msg', "Finalizando Liquidação..."); safeSetText('tx-submsg', "Registrando assinaturas digitais no livro razão seguro"); }, 7500);
+
+            setTimeout(() => {
+                let checkBefore = AppState.checking;
+
+                if (menu === 'deposit') { 
+                    if (opt === 'deb') { AppState.checking -= amount; AppState.brokerBRL += amount; } else { AppState.credit -= amount; AppState.brokerBRL += amount; } 
+                    progressQuest('bank_dep', 1); 
+                } 
+                else if (menu === 'withdraw') { AppState.brokerBRL -= amount; AppState.checking += amount; } 
+                else if (menu === 'exchange') { 
+                    if (opt === 'buy') { AppState.brokerBRL -= amount; AppState.brokerUSD += (amount / usdRate); } 
+                    else { AppState.brokerUSD -= amount; AppState.brokerBRL += (amount * usdRate); } 
+                } 
+                else if (menu === 'card') { AppState.checking -= amount; AppState.credit += amount; }
+                
+                playSound('win'); AppState.equity.push(getGlobalNetWorth()); 
+                if(repTitle) { AppState.reports.unshift({ title:repTitle, subtitle:repSub, value:repVal, isUSD, time: new Date().toLocaleTimeString() }); if(AppState.reports.length > 50) AppState.reports.pop(); }
+                
+                let diff = Math.abs(AppState.checking - checkBefore);
+                if(diff > 0) registerDebitMovement(diff);
+
+                saveState(); updateAllBalancesUI(); renderReportList(); if(valInput) valInput.value = ''; 
+                document.getElementById('tx-spinner').style.display = 'none'; document.getElementById('tx-check').style.display = 'block'; safeSetText('tx-msg', "Operação Aprovada!"); safeSetText('tx-submsg', "Os fundos foram transferidos com sucesso. Recibo salvo no extrato.");
+                
+                if(menu === 'card') {
+                    let faturaAtual = AppState.creditTotal - AppState.credit;
+                    safeSetText('fatura-pendente-val', formatBRL(faturaAtual));
+                }
+
+                setTimeout(() => { overlay.style.display = 'none'; }, 2500); 
+            }, 10000); 
         }
 
-        // BACKUP OFFLINE
-        function exportBackup() { playSound('click'); const code = btoa(encodeURIComponent(JSON.stringify(AppState))); document.getElementById('custom-alert-msg').innerText = "Copie o código de Backup:"; const ta = document.getElementById('backup-input'); ta.style.display = 'block'; ta.value = code; document.getElementById('btn-alert-cancel').style.display = 'none'; document.getElementById('btn-alert-ok').innerText = "FECHAR"; document.getElementById('btn-alert-ok').onclick = () => { document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('custom-alert-overlay').style.display = 'flex'; }
-        function importBackupPrompt() { playSound('click'); document.getElementById('custom-alert-msg').innerText = "Cole o código:"; const ta = document.getElementById('backup-input'); ta.style.display = 'block'; ta.value = ''; document.getElementById('btn-alert-cancel').style.display = 'block'; document.getElementById('btn-alert-ok').innerText = "RESTAURAR"; document.getElementById('btn-alert-cancel').onclick = () => { document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('btn-alert-ok').onclick = () => { try { const parsed = JSON.parse(decodeURIComponent(atob(ta.value.trim()))); if(parsed && parsed.user) { localStorage.setItem('elite_pro_data_v8', JSON.stringify(parsed)); location.reload(); } else { showEliteAlert("Código inválido."); } } catch(e) { showEliteAlert("Erro ao ler código."); } }; document.getElementById('custom-alert-overlay').style.display = 'flex'; }
+        function renderReportList() { const list = document.getElementById('report-list'); if(!list || !AppState.reports) return; let html = AppState.reports.map(i => `<li class="report-item"><div class="report-info"><div>${i.title}</div><span>${i.subtitle} | ${i.time}</span></div><div class="${i.value >= 0 ? 'text-green' : ''}" style="${i.value < 0 ? 'color: var(--red);' : ''}">${i.value >= 0 ? '+' : '-'}${i.isUSD ? formatUSD(Math.abs(i.value)) : formatBRL(Math.abs(i.value))}</div></li>`).join(''); safeSetHTML('report-list', html); }
+        function updateDashboard() { const total = AppState.stats.wins + AppState.stats.losses; const winrate = total === 0 ? 0 : Math.round((AppState.stats.wins / total) * 100); const elWinrate = document.getElementById('stat-winrate'); if(elWinrate) { safeSetText('stat-winrate', `${winrate}%`); elWinrate.style.color = winrate >= 50 ? 'var(--green)' : (total === 0 ? 'var(--accent)' : 'var(--red)'); } safeSetText('stat-wl', `${total}`); const viewH = document.getElementById('view-history'); if (viewH && viewH.className.includes('active')) { drawEquityChart(); } }
+        function drawEquityChart() { const canvas = document.getElementById('equity-chart'); if(!canvas || !AppState.equity || AppState.equity.length < 1) return; const newWidth = canvas.parentElement.clientWidth - 30; canvas.width = newWidth > 0 ? newWidth : 300; canvas.height = 160; const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height); const max = Math.max(...AppState.equity) * 1.05; const min = Math.min(...AppState.equity) * 0.95; const range = max - min || 1; const stepX = AppState.equity.length > 1 ? canvas.width / (AppState.equity.length - 1) : canvas.width; const startVal = AppState.equity[0]; const endVal = AppState.equity[AppState.equity.length - 1]; const isPositive = endVal >= startVal; const lineColor = isPositive ? '#0ECB81' : '#F6465D'; const gradColor = isPositive ? 'rgba(14, 203, 129, 0.3)' : 'rgba(246, 70, 93, 0.3)'; ctx.beginPath(); ctx.strokeStyle = lineColor; ctx.lineWidth = 3; ctx.lineJoin = 'round'; AppState.equity.forEach((val, i) => { const x = i * stepX; const y = canvas.height - ((val - min) / range) * canvas.height; if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }); ctx.stroke(); ctx.lineTo(canvas.width, canvas.height); ctx.lineTo(0, canvas.height); let gradient = ctx.createLinearGradient(0, 0, 0, canvas.height); gradient.addColorStop(0, gradColor); gradient.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gradient; ctx.fill(); }
+        function renderTradeHistory() { const list = document.getElementById('trade-history-list'); if (!list || !AppState.trades) return; if(AppState.trades.length === 0) { safeSetHTML('trade-history-list', `<li style="text-align:center; padding: 20px; font-size:0.8rem; color:var(--text-muted);">Nenhum trade.</li>`); return; } let html = AppState.trades.map(item => `<li class="report-item"><div class="report-info"><div style="color: ${item.pnl >= 0 ? 'var(--green)' : 'var(--red)'}; font-weight: bold;">${item.type} ${item.symbol}</div><span>In: ${item.isUSD ? formatUSD(item.entry) : formatBRL(item.entry)} | Out: ${item.isUSD ? formatUSD(item.exit) : formatBRL(item.exit)}</span><span>${item.time}</span></div><div class="${item.pnl >= 0 ? 'text-green' : ''}" style="${item.pnl < 0 ? 'color: var(--red);' : ''}; font-weight:bold; font-size:1rem;">${item.pnl >= 0 ? '+' : ''}${item.isUSD ? formatUSD(item.pnl) : formatBRL(item.pnl)}</div></li>`).join(''); safeSetHTML('trade-history-list', html); }
 
-        // INIT DA PÁGINA
-        document.addEventListener('DOMContentLoaded', () => { checkOnboarding(); });
+        function drawSpotDoughnut() { const canvas = document.getElementById('spot-doughnut-chart'); if(!canvas) return; const ctx = canvas.getContext('2d'); const width = canvas.width; const height = canvas.height; ctx.clearRect(0, 0, width, height); let data = []; let totalVal = 0; const coinColors = { 'BTC': '#F7931A', 'ETH': '#627EEA', 'SOL': '#14C8D4', 'DOGE': '#C2A633', 'XRP': '#26A69A' }; if (AppState.checking > 0) { data.push({ label: 'BRL', value: AppState.checking, color: '#FCD535' }); totalVal += AppState.checking; } for(let coin in AppState.spot) { const val = AppState.spot[coin] * (globalPrices[coin+'BRL'] || 0); if(val > 1) { data.push({ label: coin, value: val, color: coinColors[coin] || '#848E9C' }); totalVal += val; } } const legendContainer = document.getElementById('spot-legend'); if(legendContainer) legendContainer.innerHTML = ''; if(totalVal === 0) { ctx.beginPath(); ctx.arc(width/2, height/2, width/2.5, 0, 2 * Math.PI); ctx.lineWidth = 15; ctx.strokeStyle = '#2B3139'; ctx.stroke(); if(legendContainer) legendContainer.innerHTML = '<span style="color:var(--text-muted);">Carteira Vazia</span>'; return; } let startAngle = -0.5 * Math.PI; data.forEach(slice => { const sliceAngle = (slice.value / totalVal) * 2 * Math.PI; ctx.beginPath(); ctx.arc(width/2, height/2, width/2.5, startAngle, startAngle + sliceAngle); ctx.lineWidth = 18; ctx.strokeStyle = slice.color; ctx.stroke(); startAngle += sliceAngle; const pct = ((slice.value / totalVal) * 100).toFixed(1); if(legendContainer) legendContainer.innerHTML += `<div class="legend-item"><div class="legend-color" style="background:${slice.color};"></div>${slice.label} ${pct}%</div>`; }); }
+        function renderSpotWallet() { safeSetText('spot-total-value', formatBRL(getSpotNetWorth())); const list = document.getElementById('spot-list'); if (!list) return; let html = ''; for(let coin in AppState.spot) { const price = globalPrices[coin+'BRL'] || 0; const val = AppState.spot[coin] * price; html += `<div class="spot-asset"><div class="spot-info"><span class="spot-name">${coin}</span><span class="spot-val hide-val">${formatBRL(price)}</span></div><div style="text-align:right;"><div class="spot-qty">${parseFloat(AppState.spot[coin]).toFixed(4)} ${coin}</div><div class="spot-val hide-val">${formatBRL(val)}</div></div><div style="display:flex; gap:5px; margin-left:10px;"><button class="btn-spot" style="background:var(--green);" onclick="openSpotModal('${coin}', 'BUY')">C</button><button class="btn-spot" style="background:var(--red);" onclick="openSpotModal('${coin}', 'SELL')">V</button></div></div>`; } safeSetHTML('spot-list', html); drawSpotDoughnut(); }
+        function openSpotModal(coin, type) { playSound('click'); spotAction = {coin, type}; safeSetText('spot-modal-title', `${type==='BUY'?'Comprar':'Vender'} ${coin} (Spot)`); safeSetText('spot-modal-label', type==='BUY' ? `Usar Reais da Conta (R$)` : `Vender ${coin} e receber Reais`); const amtBox = document.getElementById('spot-amount'); if(amtBox) amtBox.value = ''; const btnCnf = document.getElementById('btn-spot-confirm'); if(btnCnf) btnCnf.style.background = type==='BUY' ? 'var(--green)' : 'var(--red)'; document.getElementById('spot-modal-overlay').style.display = 'flex'; }
+        
+        function confirmSpotTrade() { 
+            const amtBox = document.getElementById('spot-amount'); const amt = amtBox ? unmaskCurrency(amtBox.value) : 0; if(amt <= 0) return; const price = globalPrices[spotAction.coin+'BRL']; if(!price) return showEliteAlert("Aguarde a cotação atualizar."); 
+            if(spotAction.type === 'BUY' && amt > AppState.checking) { return showEliteAlert("Saldo na Conta insuficiente."); } else if (spotAction.type === 'SELL') { const coinToSell = amt / price; if(coinToSell > AppState.spot[spotAction.coin]) return showEliteAlert(`Você não tem ${spotAction.coin} suficiente.`); }
+            document.getElementById('spot-modal-overlay').style.display = 'none'; 
+            const overlay = document.getElementById('tx-overlay'); document.getElementById('tx-spinner').style.display = 'block'; document.getElementById('tx-check').style.display = 'none'; 
+            safeSetText('tx-msg', "Roteando Ordem..."); safeSetText('tx-submsg', "Enviando ordens para o pool de liquidez da Binance via API"); overlay.style.display = 'flex'; 
+            setTimeout(() => { safeSetText('tx-msg', "Buscando Contraparte..."); safeSetText('tx-submsg', "Casando ordem de mercado com o livro de ofertas Spot"); }, 3000);
+            setTimeout(() => { safeSetText('tx-msg', "Executando Liquidação..."); safeSetText('tx-submsg', "Transferindo custódia dos ativos criptografados de forma definitiva"); }, 6500);
+
+            setTimeout(() => {
+                let checkBefore = AppState.checking;
+                if(spotAction.type === 'BUY') { AppState.checking -= amt; AppState.spot[spotAction.coin] += (amt / price); AppState.reports.unshift({ title:`Compra Spot`, subtitle:`${spotAction.coin}`, value:-amt, isUSD:false, time: new Date().toLocaleTimeString() }); playSound('buy'); progressQuest('spot_buy', 1); } 
+                else { const coinToSell = amt / price; AppState.spot[spotAction.coin] -= coinToSell; AppState.checking += amt; AppState.reports.unshift({ title:`Venda Spot`, subtitle:`${spotAction.coin}`, value:amt, isUSD:false, time: new Date().toLocaleTimeString() }); playSound('sell'); } 
+                let diff = Math.abs(AppState.checking - checkBefore); if(diff > 0) registerDebitMovement(diff);
+                saveState(); updateAllBalancesUI(); renderSpotWallet(); renderReportList(); 
+                document.getElementById('tx-spinner').style.display = 'none'; document.getElementById('tx-check').style.display = 'block'; safeSetText('tx-msg', "Ordem Executada!"); safeSetText('tx-submsg', `Sua carteira de ${spotAction.coin} foi atualizada.`);
+                setTimeout(() => { overlay.style.display = 'none'; }, 2500);
+            }, 10000); 
+        }
+
+        function exportBackup() { playSound('click'); const code = btoa(encodeURIComponent(JSON.stringify(AppState))); safeSetText('custom-alert-msg', "Copie o código de Backup:"); const ta = document.getElementById('backup-input'); ta.style.display = 'block'; ta.value = code; document.getElementById('btn-alert-cancel').style.display = 'none'; safeSetText('btn-alert-ok', "FECHAR"); document.getElementById('btn-alert-ok').onclick = () => { document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('custom-alert-overlay').style.display = 'flex'; }
+        function importBackupPrompt() { playSound('click'); safeSetText('custom-alert-msg', "Cole o código:"); const ta = document.getElementById('backup-input'); ta.style.display = 'block'; ta.value = ''; document.getElementById('btn-alert-cancel').style.display = 'block'; safeSetText('btn-alert-ok', "RESTAURAR"); document.getElementById('btn-alert-cancel').onclick = () => { document.getElementById('custom-alert-overlay').style.display = 'none'; }; document.getElementById('btn-alert-ok').onclick = () => { try { const parsed = JSON.parse(decodeURIComponent(atob(ta.value.trim()))); if(parsed && parsed.user) { localStorage.setItem('elite_pro_data_v8', JSON.stringify(parsed)); location.reload(); } else { showEliteAlert("Código inválido."); } } catch(e) { showEliteAlert("Erro ao ler código."); } }; document.getElementById('custom-alert-overlay').style.display = 'flex'; }
+
+        window.addEventListener('load', () => { checkOnboarding(); });
     </script>
 </body>
 </html>
